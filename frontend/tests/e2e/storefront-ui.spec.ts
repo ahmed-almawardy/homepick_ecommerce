@@ -5,7 +5,7 @@ test.describe('NOVA HOME storefront UI', () => {
     await page.goto('/en')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
-    await expect(page.getByRole('heading', { name: /make room for\s*better living/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /brew like\s*a barista/i })).toBeVisible()
     await expect(page.getByRole('navigation').getByRole('link', { name: 'Cookers' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Shop by category' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Featured products' })).toBeVisible()
@@ -21,6 +21,10 @@ test.describe('NOVA HOME storefront UI', () => {
     await expect(page.getByRole('link', { name: 'Convection Microwave' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Kitchen Appliances' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Coffee Machine' })).toBeVisible()
+    const groupFeatures = page.locator('.mega-menu-group-feature')
+    await expect(groupFeatures).toHaveCount(10)
+    await expect(groupFeatures.first().locator('img')).toBeVisible()
+    await expect(groupFeatures.first().locator('figcaption')).not.toBeEmpty()
     const gridColumnCount = await page.locator('.mega-menu-grid').evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length)
     expect(gridColumnCount).toBe(5)
   })
@@ -72,6 +76,24 @@ test.describe('NOVA HOME storefront UI', () => {
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
     await expect(page.getByRole('navigation').getByRole('link', { name: 'الأجهزة المنزلية الصغيرة' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'تسوق حسب القسم' })).toBeVisible()
+  })
+
+
+  test('switches a product variant and updates price, description, stock, option details and URL', async ({ page }) => {
+    await page.goto('/en/products/nova-stainless-gas-cooker-5-burner')
+    await expect(page.getByRole('heading', { name: 'Stainless Gas Cooker 5 Burners' })).toBeVisible()
+    await expect(page.locator('.market-variant-option')).toHaveCount(2)
+    await expect(page.locator('.market-buybox-price')).toContainText('13,999')
+    await expect(page.locator('.market-description')).toContainText('configured for LPG')
+
+    await page.getByRole('button', { name: /^Natural Gas · Stainless Steel/ }).click()
+
+    await expect(page).toHaveURL(/variant=demo-cooker-natural-gas/)
+    await expect(page.locator('.market-buybox-price')).toContainText('14,499')
+    await expect(page.locator('.market-description')).toContainText('configured for natural gas')
+    await expect(page.locator('.market-stock')).toContainText('4 available')
+    await expect(page.locator('.market-attributes')).toContainText('Natural gas')
+    await expect(page.locator('.market-selected-color')).toContainText('Stainless Steel')
   })
 
   test('shows registration form and browser-level required-field validation', async ({ page }) => {

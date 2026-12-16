@@ -20,7 +20,7 @@ const top = 22
 const bottom = 48
 const maxValue = computed(() => Math.max(1, ...props.rows.map(row => Number(row.value) || 0)) * 1.12)
 const total = computed(() => props.rows.reduce((sum, row) => sum + Math.max(0, Number(row.value) || 0), 0))
-const palette = ['#ed1c24', '#f47b80', '#aeb4bc', '#c9151d', '#6d747d', '#f5b7ba']
+const palette = ['#2157ea', '#65aaff', '#aeb4bc', '#123ec4', '#6d747d', '#b0c7ff']
 const points = computed(() => props.rows.map((row, index) => {
   const x = props.rows.length <= 1 ? (left + width - right) / 2 : left + index * ((width - left - right) / (props.rows.length - 1))
   const y = height - bottom - (Number(row.value) / maxValue.value) * (height - top - bottom)
@@ -73,7 +73,7 @@ async function downloadPng() {
   clone.setAttribute('width', String(width))
   clone.setAttribute('height', String(height))
   const style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
-  style.textContent = 'text{font-family:Arial,sans-serif;font-size:12px;fill:#41464d}.chart-value-text{font-weight:700}.chart-tooltip-text{font-size:13px;font-weight:700;fill:#ed1c24}.chart-donut-total{font-size:30px;font-weight:700;fill:#20242a}.chart-donut-caption{font-size:12px;fill:#747d86}'
+  style.textContent = 'text{font-family:Arial,sans-serif;font-size:12px;fill:#41464d}.chart-value-text{font-weight:700}.chart-tooltip-text{font-size:13px;font-weight:700;fill:#2157ea}.chart-donut-total{font-size:30px;font-weight:700;fill:#20242a}.chart-donut-caption{font-size:12px;fill:#747d86}'
   clone.prepend(style)
   const source = new XMLSerializer().serializeToString(clone)
   const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' })
@@ -114,11 +114,11 @@ async function downloadPng() {
       <svg ref="svgRef" viewBox="0 0 760 260" role="img" :aria-label="title">
         <g v-if="mode !== 'donut'" class="chart-grid-lines"><line v-for="line in 4" :key="line" :x1="left" :x2="width-right" :y1="top + (line-1) * ((height-top-bottom)/3)" :y2="top + (line-1) * ((height-top-bottom)/3)" /></g>
         <template v-if="mode === 'line'">
-          <path :d="areaPath" fill="rgba(237,28,36,.10)" />
-          <polyline :points="polyline" fill="none" stroke="#ed1c24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path :d="areaPath" fill="rgba(33,87,234,.10)" />
+          <polyline :points="polyline" fill="none" stroke="#2157ea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
           <g v-for="(point, index) in points" :key="`${point.row.label}-${index}`" tabindex="0" role="button" :aria-label="`${point.row.label}: ${point.row.value}`" @mouseenter="activeIndex = index" @mouseleave="activeIndex = null" @focus="activeIndex = index" @blur="activeIndex = null">
             <circle :cx="point.x" :cy="point.y" r="15" fill="transparent" />
-            <circle :cx="point.x" :cy="point.y" :r="activeIndex === index ? 7 : 5" fill="#ed1c24" stroke="#fff" stroke-width="3" />
+            <circle :cx="point.x" :cy="point.y" :r="activeIndex === index ? 7 : 5" fill="#2157ea" stroke="#fff" stroke-width="3" />
             <title>{{ point.row.label }}: {{ valuePrefix }}{{ Number(point.row.value).toLocaleString() }}{{ valueSuffix }}</title>
             <text v-if="index === 0 || index === points.length-1 || activeIndex === index || points.length < 9" :x="point.x" :y="height-18" text-anchor="middle">{{ point.row.label }}</text>
             <text v-if="activeIndex === index" class="chart-tooltip-text" :x="point.x" :y="Math.max(14, point.y-16)" text-anchor="middle">{{ valuePrefix }}{{ Number(point.row.value).toLocaleString() }}{{ valueSuffix }}</text>
@@ -127,7 +127,7 @@ async function downloadPng() {
         <template v-else-if="mode === 'bar'">
           <g v-for="bar in chartBars" :key="bar.row.label" tabindex="0" role="button" :aria-label="`${bar.row.label}: ${bar.row.value}`" @mouseenter="activeIndex = bar.index" @mouseleave="activeIndex = null" @focus="activeIndex = bar.index" @blur="activeIndex = null">
             <rect :x="left" :y="bar.y" :width="width-left-right" :height="bar.h" rx="6" fill="#f2f3f5" />
-            <rect :x="left" :y="bar.y" :width="bar.w" :height="bar.h" rx="6" fill="#ed1c24" :opacity="activeIndex === bar.index ? 1 : .82" />
+            <rect :x="left" :y="bar.y" :width="bar.w" :height="bar.h" rx="6" fill="#2157ea" :opacity="activeIndex === bar.index ? 1 : .82" />
             <text x="12" :y="bar.y + bar.h/2 + 4">{{ bar.row.label.slice(0, 25) }}</text>
             <text :x="Math.min(width-right, left+bar.w+10)" :y="bar.y + bar.h/2 + 4" class="chart-value-text">{{ valuePrefix }}{{ Number(bar.row.value).toLocaleString() }}{{ valueSuffix }}</text>
             <title>{{ bar.row.label }}: {{ valuePrefix }}{{ Number(bar.row.value).toLocaleString() }}{{ valueSuffix }} · {{ bar.row.detail || '' }}</title>
@@ -147,7 +147,7 @@ async function downloadPng() {
           </g>
         </template>
       </svg>
-      <div v-if="activeIndex !== null && rows[activeIndex]" class="admin-chart-detail"><b>{{ rows[activeIndex].label }}</b><span>{{ valuePrefix }}{{ Number(rows[activeIndex].value).toLocaleString() }}{{ valueSuffix }}</span><small>{{ rows[activeIndex].detail }}</small></div>
+      <div v-if="activeIndex !== null && rows[activeIndex]" class="admin-chart-detail"><b>{{ rows[activeIndex]!.label }}</b><span>{{ valuePrefix }}{{ Number(rows[activeIndex]!.value).toLocaleString() }}{{ valueSuffix }}</span><small>{{ rows[activeIndex]!.detail }}</small></div>
     </div>
     <div v-else class="admin-empty-chart"><span>⌁</span><b>No recorded activity in this period</b><small>Store metrics will appear here as customers browse and shop.</small></div>
   </section>

@@ -5,3 +5,7 @@ __pycache__
 .env
 receipts/*
 !receipts/.gitkeep
+
+build/
+*.so
+*.pyd

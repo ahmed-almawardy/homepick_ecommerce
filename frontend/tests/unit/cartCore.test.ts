@@ -17,10 +17,17 @@ describe('cartCore', () => {
   })
 
   it('merges duplicate products and caps quantity at 20', () => {
-    const once = addCartProduct([], kettle, 12)
-    const twice = addCartProduct(once, kettle, 12)
+    const highStockKettle = { ...kettle, stock_qty: 50 }
+    const once = addCartProduct([], highStockKettle, 12)
+    const twice = addCartProduct(once, highStockKettle, 12)
     expect(twice).toHaveLength(1)
     expect(twice[0]?.quantity).toBe(20)
+  })
+
+  it('never lets the cart quantity exceed available stock', () => {
+    const once = addCartProduct([], kettle, 20)
+    expect(once[0]?.quantity).toBe(5)
+    expect(updateCartProduct(once, kettle.id, 8)[0]?.quantity).toBe(5)
   })
 
   it('updates or removes a line when its quantity reaches zero', () => {
@@ -36,4 +43,29 @@ describe('cartCore', () => {
     expect(next).toHaveLength(1)
     expect(next[0]?.product.id).toBe(fan.id)
   })
+})
+
+it('keeps different variants of the same product as separate cart lines', async () => {
+  const { cartProductKey } = await import('../../app/composables/cartCore')
+  const silver = { ...kettle, variant_id: 'variant-silver', variant_title: 'Silver', price: 1200 }
+  const black = { ...kettle, variant_id: 'variant-black', variant_title: 'Black', price: 1300 }
+  const lines = addCartProduct(addCartProduct([], silver), black, 2)
+  expect(lines).toHaveLength(2)
+  expect(cartSubtotal(lines)).toBe(3800)
+  const updated = updateCartProduct(lines, cartProductKey(silver), 3)
+  expect(updated.find(line => line.product.variant_id === 'variant-silver')?.quantity).toBe(3)
+  expect(updated.find(line => line.product.variant_id === 'variant-black')?.quantity).toBe(2)
+})
+
+
+it('supports repeated add, plus, minus and explicit removal for one cart line', () => {
+  let lines = addCartProduct([], kettle)
+  lines = addCartProduct(lines, kettle)
+  expect(lines[0]?.quantity).toBe(2)
+  lines = updateCartProduct(lines, kettle.id, (lines[0]?.quantity || 0) + 1)
+  expect(lines[0]?.quantity).toBe(3)
+  lines = updateCartProduct(lines, kettle.id, (lines[0]?.quantity || 0) - 1)
+  expect(lines[0]?.quantity).toBe(2)
+  lines = removeCartProduct(lines, kettle.id)
+  expect(lines).toEqual([])
 })

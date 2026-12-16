@@ -10,28 +10,28 @@ export interface OfferSlide {
 export const offerSlides: readonly OfferSlide[] = [
   {
     id: 'home-appliance-collection',
-    image: '/images/offers/offer-1.webp',
+    image: '/images/offers/forma.webp',
     title: 'offers.slide1Title',
     description: 'offers.slide1Text',
     position: 'center 54%',
   },
   {
     id: 'cooling-and-kitchen',
-    image: '/images/offers/offer-2.webp',
+    image: '/images/offers/edit-2.webp',
     title: 'offers.slide2Title',
     description: 'offers.slide2Text',
     position: 'center 47%',
   },
   {
     id: 'kitchen-essentials',
-    image: '/images/offers/offer-3.webp',
+    image: '/images/offers/edit-3.webp',
     title: 'offers.slide3Title',
     description: 'offers.slide3Text',
     position: 'center 52%',
   },
   {
     id: 'everyday-home',
-    image: '/images/offers/offer-4.webp',
+    image: '/images/offers/edit-4.webp',
     title: 'offers.slide4Title',
     description: 'offers.slide4Text',
     position: 'center 52%',

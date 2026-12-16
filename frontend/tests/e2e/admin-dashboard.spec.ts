@@ -40,7 +40,7 @@ test.describe('NOVA HOME administrator dashboard', () => {
     await mockAdminApi(page)
     await page.goto('/admin')
     await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
-    await expect(page.getByText('Paid revenue')).toBeVisible()
+    await expect(page.getByText('Paid revenue', { exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Sales overview' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'New customers' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Payment statistics' })).toBeVisible()
@@ -70,7 +70,7 @@ test.describe('NOVA HOME administrator dashboard', () => {
 
     await page.getByRole('button', { name: 'Custom' }).click()
     await page.getByLabel('From').fill('2026-10-01')
-    await page.getByLabel('To').fill('2026-10-20')
+    await page.getByLabel('To', { exact: true }).fill('2026-10-20')
     await page.getByRole('button', { name: 'Apply' }).click()
     await expect.poll(() => requested.at(-1)?.searchParams.get('start')).toBe('2026-10-01')
     await expect.poll(() => requested.at(-1)?.searchParams.get('end')).toBe('2026-10-20')

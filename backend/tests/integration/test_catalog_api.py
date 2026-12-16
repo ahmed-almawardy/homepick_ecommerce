@@ -40,6 +40,9 @@ class CatalogDB:
         self.scalar_calls += 1
         return 1
 
+    async def execute(self, statement):
+        return []
+
     async def scalars(self, statement):
         self.scalars_calls += 1
         return Rows([self.product])

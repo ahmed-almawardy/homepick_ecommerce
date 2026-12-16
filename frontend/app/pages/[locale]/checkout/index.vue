@@ -23,7 +23,7 @@ async function placeOrder() {
     const result = await $fetch<{ payment_url: string }>('/api/v1/orders', {
       method: 'POST', credentials: 'include', body: {
         ...form,
-        items: cart.lines.value.map(line => ({ product_id: line.product.id, quantity: line.quantity })),
+        items: cart.lines.value.map(line => ({ product_id: line.product.id, variant_id: line.product.variant_id || null, quantity: line.quantity })),
       },
     })
     cart.clear()
@@ -48,6 +48,6 @@ async function placeOrder() {
         <p class="checkout-disclaimer">{{ locale === 'ar' ? 'سيتم إدخال بيانات الدفع في صفحة كاشير الآمنة. لا تحتفظ نوفا هوم برقم بطاقتك.' : "Your payment details are entered on Kashier's secure checkout. NOVA HOME does not store your card number." }}</p>
       </form>
     </div>
-    <aside class="order-summary checkout-summary"><h2>{{ t('checkoutPage.summary') }}</h2><div v-for="line in cart.lines.value" :key="line.product.id" class="checkout-item"><ProductArtwork :category="line.product.category"/><div><b>{{ line.product.name }}</b><small>Qty {{ line.quantity }}</small></div><strong>{{ money(Number(line.product.price) * line.quantity) }}</strong></div><div class="summary-divider"/><div><span>{{ t('cartPage.subtotal') }}</span><b>{{ money(cart.subtotal.value) }}</b></div><div><span>{{ t('cartPage.delivery') }}</span><b>{{ shipping ? money(shipping) : t('cartPage.free') }}</b></div><div class="summary-total"><span>{{ t('cartPage.total') }}</span><b>{{ money(cart.subtotal.value + shipping) }}</b></div><div class="secure-note">▣ {{ locale === 'ar' ? 'دفع آمن عبر كاشير' : 'Powered by secure Kashier checkout' }}</div></aside>
+    <aside class="order-summary checkout-summary"><h2>{{ t('checkoutPage.summary') }}</h2><div v-for="line in cart.lines.value" :key="cart.key(line.product)" class="checkout-item"><ProductArtwork :category="line.product.category" :image-url="line.product.image_url"/><div><b>{{ line.product.name }}</b><small v-if="line.product.variant_title">{{ line.product.variant_title }}</small><small>Qty {{ line.quantity }}</small></div><strong>{{ money(Number(line.product.price) * line.quantity) }}</strong></div><div class="summary-divider"/><div><span>{{ t('cartPage.subtotal') }}</span><b>{{ money(cart.subtotal.value) }}</b></div><div><span>{{ t('cartPage.delivery') }}</span><b>{{ shipping ? money(shipping) : t('cartPage.free') }}</b></div><div class="summary-total"><span>{{ t('cartPage.total') }}</span><b>{{ money(cart.subtotal.value + shipping) }}</b></div><div class="secure-note">▣ {{ locale === 'ar' ? 'دفع آمن عبر كاشير' : 'Powered by secure Kashier checkout' }}</div></aside>
   </section>
 </template>

@@ -19,18 +19,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
       - name: Validate backend
         working-directory: backend
         run: |
-          pip install -r requirements.txt ruff
+          pip install -r requirements.txt -r requirements-build.txt ruff && python setup.py build_ext --inplace
           python -m compileall -q app alembic tests
           ruff check app tests
           pytest -q
       - name: Build storefront
         working-directory: frontend
         run: |
-          npm install
-          npm run build
+          bun install --frozen-lockfile
+          bun run build
   deploy:
     needs: validate
     runs-on: ubuntu-latest

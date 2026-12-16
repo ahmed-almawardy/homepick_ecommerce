@@ -11,9 +11,9 @@ const shipping = computed(() => cart.subtotal.value >= 2000 || cart.subtotal.val
     <div class="cart-items-panel">
       <div v-if="cart.lines.value.length" class="cart-table">
         <div class="cart-table-head"><span>{{ t('cartPage.product') }}</span><span>{{ t('cartPage.quantity') }}</span><span>{{ t('cartPage.total') }}</span></div>
-        <div v-for="line in cart.lines.value" :key="line.product.id" class="cart-line">
-          <div class="cart-product"><ProductArtwork :category="line.product.category"/><div><NuxtLink :to="localePath(`/products/${line.product.slug}`)"><b>{{ line.product.name }}</b></NuxtLink><small>{{ line.product.category }}</small><button class="remove-link" @click="cart.remove(line.product.id)">{{ t('cartPage.remove') }}</button></div></div>
-          <div class="quantity-control"><button :aria-label="`${t('cartPage.quantity')} -`" @click="cart.update(line.product.id, line.quantity - 1)">−</button><span>{{ line.quantity }}</span><button :aria-label="`${t('cartPage.quantity')} +`" @click="cart.update(line.product.id, line.quantity + 1)">＋</button></div>
+        <div v-for="line in cart.lines.value" :key="cart.key(line.product)" class="cart-line">
+          <div class="cart-product"><ProductArtwork :category="line.product.category" :image-url="line.product.image_url"/><div><NuxtLink :to="localePath(`/products/${line.product.slug}`)"><b>{{ line.product.name }}</b></NuxtLink><small>{{ line.product.variant_title || line.product.category }}</small><button class="remove-link" @click="cart.remove(cart.key(line.product))">{{ t('cartPage.remove') }}</button></div></div>
+          <div class="quantity-control"><button :aria-label="`${t('cartPage.quantity')} -`" @click="cart.update(cart.key(line.product), line.quantity - 1)">−</button><span>{{ line.quantity }}</span><button :aria-label="`${t('cartPage.quantity')} +`" @click="cart.update(cart.key(line.product), line.quantity + 1)">＋</button></div>
           <b class="line-total">{{ money(Number(line.product.price) * line.quantity) }}</b>
         </div>
       </div>

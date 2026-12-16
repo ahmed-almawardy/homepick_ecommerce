@@ -8,14 +8,15 @@ from typing import Any, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
-from sqlalchemy import and_, desc, func, or_, select
+from sqlalchemy import and_, desc, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.api.deps import get_current_user, get_redis
 from app.db.session import get_db
 from app.core.config import get_settings
-from app.models import Offer, Order, OrderItem, PaymentTransaction, Product, ProductEvent, User
-from app.schemas.admin import OfferCreate, OfferUpdate, ProductCreate, ProductUpdate, utc_bounds
+from app.models import Offer, Order, OrderItem, PaymentTransaction, Product, ProductVariant, ProductEvent, User
+from app.schemas.admin import (OfferCreate, OfferUpdate, ProductCreate, ProductUpdate, ProductVariantCreate, ProductVariantUpdate, utc_bounds)
 from app.services.media import detect_raster_image
 from app.services.catalog_cache import invalidate_catalog_cache
 
@@ -29,18 +30,55 @@ async def require_admin(user: User = Depends(get_current_user)) -> User:
 
 
 
+def serialize_variant(variant: ProductVariant) -> dict:
+    return {
+        "id": str(variant.id), "sku": variant.sku, "title": variant.title,
+        "color_name": variant.color_name, "color_hex": variant.color_hex,
+        "price": str(variant.price),
+        "compare_at_price": str(variant.compare_at_price) if variant.compare_at_price is not None else None,
+        "stock_qty": variant.stock_qty, "description": variant.description,
+        "attributes": variant.attributes or {}, "media": variant.media or [],
+        "image_url": variant.image_url, "position": variant.position,
+        "is_default": variant.is_default, "is_active": variant.is_active,
+    }
+
+
 def serialize_product(product: Product) -> dict:
+    images = product.images or ([{"type": "image", "url": product.image_url, "alt": product.name, "sort_order": 0}] if product.image_url else [])
     return {
         "id": str(product.id), "sku": product.sku, "slug": product.slug,
-        "name": product.name, "category": product.category,
+        "name": product.name, "brand": product.brand, "category": product.category,
         "description": product.description, "price": str(product.price),
         "compare_at_price": str(product.compare_at_price) if product.compare_at_price is not None else None,
-        "stock_qty": product.stock_qty, "image_url": product.image_url,
+        "stock_qty": product.stock_qty, "image_url": product.image_url, "images": images,
+        "variants": [serialize_variant(v) for v in sorted((product.variants or []), key=lambda v: (not v.is_default, v.position))],
         "badge": product.badge, "featured": product.featured,
         "is_active": product.is_active,
         "created_at": product.created_at.isoformat() if product.created_at else None,
         "updated_at": product.updated_at.isoformat() if product.updated_at else None,
     }
+
+
+async def sync_product_from_variants(db: AsyncSession, product: Product) -> None:
+    active = list((await db.scalars(
+        select(ProductVariant).where(ProductVariant.product_id == product.id, ProductVariant.is_active.is_(True))
+        .order_by(ProductVariant.position, ProductVariant.created_at)
+    )).all())
+    if not active:
+        # A product with no active variants must never retain stale sellable stock.
+        product.stock_qty = 0
+        return
+    defaults = [variant for variant in active if variant.is_default]
+    selected = defaults[0] if defaults else active[0]
+    # Keep exactly one active default even after an administrator archives or
+    # unchecks the previously selected option.
+    for variant in active:
+        variant.is_default = variant.id == selected.id
+    product.stock_qty = sum(variant.stock_qty for variant in active)
+    product.price = selected.price
+    product.compare_at_price = selected.compare_at_price
+    if selected.image_url:
+        product.image_url = selected.image_url
 
 
 def serialize_offer(offer: Offer) -> dict:
@@ -77,6 +115,29 @@ async def upload_admin_media(file: UploadFile = File(...), _: User = Depends(req
     filename = f"{uuid4().hex}.{extension}"
     destination = directory / filename
     destination.write_bytes(content)
+    return {"url": f"/media/{filename}", "filename": filename, "content_type": media_type, "size": len(content)}
+
+
+@router.post("/media/video", status_code=201)
+async def upload_admin_video(file: UploadFile = File(...), _: User = Depends(require_admin)):
+    """Store MP4/WebM video after checking the file signature, not only its MIME header."""
+    maximum_bytes = 50 * 1024 * 1024
+    content = await file.read(maximum_bytes + 1)
+    await file.close()
+    if not content:
+        raise HTTPException(status_code=400, detail="The uploaded video is empty")
+    if len(content) > maximum_bytes:
+        raise HTTPException(status_code=413, detail="Video files must be 50 MB or smaller")
+    if len(content) >= 12 and content[4:8] == b"ftyp":
+        extension, media_type = "mp4", "video/mp4"
+    elif content.startswith(bytes.fromhex("1a45dfa3")):
+        extension, media_type = "webm", "video/webm"
+    else:
+        raise HTTPException(status_code=415, detail="Upload a valid MP4 or WebM video")
+    directory = Path(get_settings().media_dir).resolve()
+    directory.mkdir(parents=True, exist_ok=True)
+    filename = f"{uuid4().hex}.{extension}"
+    (directory / filename).write_bytes(content)
     return {"url": f"/media/{filename}", "filename": filename, "content_type": media_type, "size": len(content)}
 
 
@@ -219,7 +280,7 @@ async def admin_products(
         term = f"%{q.strip()}%"
         statement = statement.where(or_(Product.name.ilike(term), Product.sku.ilike(term), Product.category.ilike(term)))
     total = await db.scalar(select(func.count()).select_from(statement.subquery())) or 0
-    rows = (await db.scalars(statement.order_by(Product.created_at.desc()).offset((page - 1) * page_size).limit(page_size))).all()
+    rows = (await db.scalars(statement.options(selectinload(Product.variants)).order_by(Product.created_at.desc()).offset((page - 1) * page_size).limit(page_size))).all()
     return {"items": [serialize_product(row) for row in rows], "total": int(total), "page": page, "page_size": page_size}
 
 
@@ -233,10 +294,11 @@ async def create_product(
     existing = await db.scalar(select(Product.id).where(or_(Product.sku == payload.sku, Product.slug == payload.slug)))
     if existing:
         raise HTTPException(status_code=409, detail="SKU or slug already exists")
-    product = Product(**payload.model_dump())
+    product = Product(**payload.model_dump(), variants=[])
     db.add(product)
     await db.commit()
     await db.refresh(product)
+    await db.refresh(product, attribute_names=["variants"])
     await invalidate_catalog_cache(redis)
     return serialize_product(product)
 
@@ -249,7 +311,7 @@ async def update_product(
     redis: Any = Depends(get_redis),
     _: User = Depends(require_admin),
 ):
-    product = await db.get(Product, product_id)
+    product = await db.scalar(select(Product).options(selectinload(Product.variants)).where(Product.id == product_id))
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
     changes = payload.model_dump(exclude_unset=True)
@@ -267,6 +329,7 @@ async def update_product(
         setattr(product, key, value)
     await db.commit()
     await db.refresh(product)
+    await db.refresh(product, attribute_names=["variants"])
     await invalidate_catalog_cache(redis)
     return serialize_product(product)
 
@@ -282,6 +345,111 @@ async def archive_product(
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
     product.is_active = False
+    await db.commit()
+    await invalidate_catalog_cache(redis)
+
+
+@router.post("/products/{product_id}/variants", status_code=201)
+async def create_product_variant(
+    product_id: UUID,
+    payload: ProductVariantCreate,
+    db: AsyncSession = Depends(get_db),
+    redis: Any = Depends(get_redis),
+    _: User = Depends(require_admin),
+):
+    product = await db.scalar(select(Product).where(Product.id == product_id).with_for_update())
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+    duplicate = await db.scalar(select(ProductVariant.id).where(ProductVariant.sku == payload.sku))
+    if duplicate:
+        raise HTTPException(status_code=409, detail="Variant SKU already exists")
+    active_count = await db.scalar(select(func.count(ProductVariant.id)).where(
+        ProductVariant.product_id == product.id, ProductVariant.is_active.is_(True)
+    )) or 0
+    if payload.is_default or active_count == 0:
+        await db.execute(
+            update(ProductVariant).where(ProductVariant.product_id == product.id).values(is_default=False)
+        )
+    variant_data = payload.model_dump()
+    variant = ProductVariant(product_id=product.id, **variant_data)
+    if active_count == 0:
+        variant.is_default = True
+    db.add(variant)
+    await db.flush()
+    await sync_product_from_variants(db, product)
+    await db.commit()
+    await db.refresh(variant)
+    await invalidate_catalog_cache(redis)
+    return serialize_variant(variant)
+
+
+@router.patch("/products/{product_id}/variants/{variant_id}")
+async def update_product_variant(
+    product_id: UUID,
+    variant_id: UUID,
+    payload: ProductVariantUpdate,
+    db: AsyncSession = Depends(get_db),
+    redis: Any = Depends(get_redis),
+    _: User = Depends(require_admin),
+):
+    product = await db.scalar(select(Product).where(Product.id == product_id).with_for_update())
+    variant = await db.scalar(select(ProductVariant).where(
+        ProductVariant.id == variant_id, ProductVariant.product_id == product_id
+    ).with_for_update())
+    if not product or not variant:
+        raise HTTPException(status_code=404, detail="Product or variant not found")
+    changes = payload.model_dump(exclude_unset=True)
+    candidate_price = changes.get("price", variant.price)
+    candidate_compare = changes.get("compare_at_price", variant.compare_at_price)
+    if candidate_compare is not None and candidate_compare <= candidate_price:
+        raise HTTPException(status_code=422, detail="Compare-at price must be greater than the selling price")
+    if "sku" in changes:
+        duplicate = await db.scalar(select(ProductVariant.id).where(
+            ProductVariant.sku == changes["sku"], ProductVariant.id != variant.id
+        ))
+        if duplicate:
+            raise HTTPException(status_code=409, detail="Variant SKU already exists")
+    effective_active = changes.get("is_active", variant.is_active)
+    if not effective_active:
+        # An archived variant cannot remain the product's default selection.
+        changes["is_default"] = False
+    elif changes.get("is_default") is True:
+        await db.execute(update(ProductVariant).where(
+            ProductVariant.product_id == product.id, ProductVariant.id != variant.id
+        ).values(is_default=False))
+    for key, value in changes.items():
+        if key == "media" and value is not None:
+            value = [item.model_dump() if hasattr(item, "model_dump") else item for item in payload.media]
+        setattr(variant, key, value)
+    await sync_product_from_variants(db, product)
+    await db.commit()
+    await db.refresh(variant)
+    await invalidate_catalog_cache(redis)
+    return serialize_variant(variant)
+
+
+@router.delete("/products/{product_id}/variants/{variant_id}", status_code=204)
+async def archive_product_variant(
+    product_id: UUID,
+    variant_id: UUID,
+    db: AsyncSession = Depends(get_db),
+    redis: Any = Depends(get_redis),
+    _: User = Depends(require_admin),
+):
+    product = await db.scalar(select(Product).where(Product.id == product_id).with_for_update())
+    variant = await db.scalar(select(ProductVariant).where(
+        ProductVariant.id == variant_id, ProductVariant.product_id == product_id
+    ).with_for_update())
+    if not product or not variant:
+        raise HTTPException(status_code=404, detail="Product or variant not found")
+    variant.is_active = False
+    if variant.is_default:
+        next_variant = await db.scalar(select(ProductVariant).where(
+            ProductVariant.product_id == product.id, ProductVariant.is_active.is_(True), ProductVariant.id != variant.id
+        ).order_by(ProductVariant.position, ProductVariant.created_at))
+        if next_variant:
+            next_variant.is_default = True
+    await sync_product_from_variants(db, product)
     await db.commit()
     await invalidate_catalog_cache(redis)
 

@@ -1,13 +1,15 @@
-FROM node:22-alpine AS build
+FROM oven/bun:1.4.5 AS build
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 COPY . .
-RUN npm run build
+ENV API_INTERNAL_URL=http://api:8000
+RUN bun run build
 
-FROM node:22-alpine AS runtime
+FROM oven/bun:1.4.5-slim
 WORKDIR /app
-ENV NODE_ENV=production
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 COPY --from=build /app/.output ./.output
+USER bun
 EXPOSE 3000
-CMD ["node", ".output/server/index.mjs"]
+CMD ["bun", ".output/server/index.mjs"]

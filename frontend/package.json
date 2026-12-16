@@ -3,21 +3,32 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev --host 0.0.0.0 --port 3000",
-    "build": "nuxt build",
-    "preview": "nuxt preview --host 0.0.0.0 --port 3000",
+    "dev": "bun scripts/dev.mjs",
+    "dev:lan": "bun scripts/dev.mjs --lan",
+    "build": "bun --bun nuxt build",
+    "preview": "bun .output/server/index.mjs",
     "typecheck": "nuxt typecheck",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "start": "bun .output/server/index.mjs",
+    "demo": "bun run build && NUXT_PUBLIC_DEMO_CATALOG=true HOST=127.0.0.1 bun run start"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@fontsource-variable/noto-sans-arabic": "^5.2.5",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@lucide/vue": "^1.91.0",
     "nuxt": "^4.2.1",
+    "three": "^0.180.0",
     "vue": "^3.5.24"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
-    "vue-tsc": "^3.1.2",
     "@playwright/test": "^1.56.1",
-    "vitest": "^5.1.0"
-  }
+    "@types/node": "22",
+    "@types/three": "^0.180.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0",
+    "vue-tsc": "^3.1.2"
+  },
+  "packageManager": "bun@1.4.5"
 }

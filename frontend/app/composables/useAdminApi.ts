@@ -5,11 +5,11 @@ export function useAdminApi() {
     return api<T>(`/admin/${path.replace(/^\//, '')}`, { query, credentials: 'include' })
   }
 
-  function post<T>(path: string, body: unknown) {
+  function post<T>(path: string, body: Record<string, unknown>) {
     return api<T>(`/admin/${path.replace(/^\//, '')}`, { method: 'POST', body, credentials: 'include' })
   }
 
-  function patch<T>(path: string, body: unknown) {
+  function patch<T>(path: string, body: Record<string, unknown>) {
     return api<T>(`/admin/${path.replace(/^\//, '')}`, { method: 'PATCH', body, credentials: 'include' })
   }
 
@@ -25,5 +25,13 @@ export function useAdminApi() {
     })
   }
 
-  return { get, post, patch, remove, upload }
+  function uploadVideo(file: File) {
+    const body = new FormData()
+    body.append('file', file)
+    return api<{ url: string; filename: string; content_type: string; size: number }>('/admin/media/video', {
+      method: 'POST', body, credentials: 'include',
+    })
+  }
+
+  return { get, post, patch, remove, upload, uploadVideo }
 }

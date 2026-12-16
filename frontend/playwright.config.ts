@@ -11,13 +11,16 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     ...devices['Desktop Chrome'],
+    launchOptions: { executablePath: process.env.CHROMIUM_PATH, args: ['--enable-unsafe-swiftshader'] },
   },
   webServer: {
-    command: 'npm run dev -- --host 127.0.0.1',
+    command: 'bun run build && bun run start',
     url: 'http://127.0.0.1:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
+      NUXT_PUBLIC_DEMO_CATALOG: 'true',
+      HOST: '127.0.0.1',
       API_INTERNAL_URL: 'http://127.0.0.1:8000',
       NUXT_API_INTERNAL_BASE: 'http://127.0.0.1:8000',
     },

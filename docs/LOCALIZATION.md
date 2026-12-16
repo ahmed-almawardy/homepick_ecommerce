@@ -28,3 +28,6 @@ Keep the rest of the keys from `en.json`. Missing messages fall back to English 
 ## How the locale routing works
 
 The `[locale]` route segment serves the same pages beneath `/en` and `/ar`. The global locale middleware redirects an unprefixed path to the default English prefix. The header lists every discovered locale and switches the current page while preserving its remaining path. The app writes the selected language and text direction to the document's `lang` and `dir` attributes, and the root storefront shell applies the RTL layout adjustments.
+
+
+Mega-menu group descriptions are stored under `menuDescription` in each locale JSON file. Every `MenuGroup` in `frontend/app/composables/storeNavigation.ts` declares a `description` translation key and a local `image` path. Keep both fields when adding or editing menu groups, and add the description to every supported locale.

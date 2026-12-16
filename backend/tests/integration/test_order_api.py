@@ -25,7 +25,7 @@ class CheckoutDB:
         self.added: list[object] = []
 
     async def scalars(self, statement):
-        return Rows([self.product])
+        return Rows([self.product] if statement.column_descriptions[0]["entity"] is Product else [])
 
     def add(self, value: object) -> None:
         self.added.append(value)

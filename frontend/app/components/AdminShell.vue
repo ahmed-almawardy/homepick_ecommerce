@@ -34,7 +34,7 @@ async function signOut() {
   <div v-if="checking" class="admin-loading-screen"><span class="admin-spinner" />Checking administrator session…</div>
   <div v-else-if="ready" class="admin-layout" dir="ltr">
     <aside class="admin-sidebar">
-      <NuxtLink to="/admin" class="admin-brand"><span class="admin-brand-mark">N</span><span><b>NOVA HOME</b><small>STORE MANAGEMENT</small></span></NuxtLink>
+      <NuxtLink to="/admin" class="admin-brand"><NovaMark/></NuxtLink>
       <div class="admin-sidebar-label">WORKSPACE</div>
       <nav class="admin-side-nav" aria-label="Administration">
         <NuxtLink v-for="item in navigation" :key="item.key" :to="item.to" :class="{ active: props.active === item.key }">
@@ -49,7 +49,7 @@ async function signOut() {
     </aside>
     <section class="admin-main">
       <header class="admin-topbar">
-        <div class="admin-topbar-search"><AdminIcon name="search" :size="19" /><input type="search" placeholder="Search products, orders, customers…" aria-label="Search admin records"></div>
+        <NuxtLink class="admin-topbar-search" to="/admin/products"><AdminIcon name="products" :size="19" /> Manage catalog</NuxtLink>
         <div class="admin-topbar-user"><span class="admin-avatar">{{ (auth.user.value?.name || 'A').slice(0, 1).toUpperCase() }}</span><span><b>{{ auth.user.value?.name || 'Administrator' }}</b><small>Administrator</small></span></div>
       </header>
       <main class="admin-content"><slot /></main>

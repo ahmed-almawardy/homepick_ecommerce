@@ -1,0 +1,2402 @@
+[
+  {
+    "sku": "NH-AC-18K",
+    "slug": "nova-inverter-air-conditioner-1-5hp",
+    "name": "Inverter Air Conditioner 1.5 HP",
+    "category": "Air Conditioners",
+    "description": "Efficient cooling with quiet operation, multiple fan modes and a clean modern finish.",
+    "price": "24999",
+    "compare_at_price": "27999",
+    "stock_qty": 18,
+    "badge": "Best seller",
+    "featured": true,
+    "image_url": "/images/products/air-conditioner.webp",
+    "kind": "ac",
+    "brand": "NOVA HOME",
+    "specifications": {
+      "Capacity": "1.5 HP",
+      "Warranty": "2 years"
+    },
+    "variants": []
+  },
+  {
+    "sku": "NH-WM-8KG",
+    "slug": "nova-front-load-washing-machine-8kg",
+    "name": "Front Load Washing Machine 8 KG",
+    "category": "Washing Machines",
+    "description": "A generous 8 KG capacity, everyday wash programs and a compact contemporary design.",
+    "price": "18499",
+    "compare_at_price": "20999",
+    "stock_qty": 12,
+    "badge": "Save 12%",
+    "featured": true,
+    "image_url": "/images/products/washing-machine.webp",
+    "kind": "washer",
+    "brand": "NOVA HOME",
+    "specifications": {
+      "Capacity": "8 kg",
+      "Warranty": "2 years"
+    },
+    "variants": []
+  },
+  {
+    "sku": "NH-CK-5B",
+    "slug": "nova-stainless-gas-cooker-5-burner",
+    "name": "Stainless Gas Cooker 5 Burners",
+    "category": "Cookers",
+    "description": "Five burners, a spacious oven and easy-clean stainless steel styling for family kitchens.",
+    "price": "13999",
+    "compare_at_price": null,
+    "stock_qty": 9,
+    "badge": "New",
+    "featured": true,
+    "image_url": "/images/products/gas-cooker.webp",
+    "kind": "cooker",
+    "brand": "NOVA HOME",
+    "specifications": {
+      "Capacity": "5 burners",
+      "Warranty": "2 years"
+    },
+    "variants": [
+      {
+        "title": "LPG · Stainless Steel",
+        "sku": "NH-CK-5B-LPG",
+        "price": "13999",
+        "compare_at_price": null,
+        "stock_qty": 5,
+        "color_name": "Stainless Steel",
+        "color_hex": "#c8cdd2",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/gas-cooker.webp",
+        "description": "Five-burner stainless steel cooker configured for LPG, with a spacious oven and easy-clean surfaces.",
+        "attributes": {
+          "Capacity": "5 burners",
+          "Warranty": "2 years",
+          "Fuel type": "LPG",
+          "Burners": "5",
+          "Finish": "Stainless steel"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/gas-cooker.webp",
+            "alt": "Stainless Gas Cooker 5 Burners · LPG",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Natural Gas · Stainless Steel",
+        "sku": "NH-CK-5B-NG",
+        "price": "14499",
+        "compare_at_price": null,
+        "stock_qty": 4,
+        "color_name": "Stainless Steel",
+        "color_hex": "#c8cdd2",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/gas-cooker.webp",
+        "description": "Five-burner stainless steel cooker configured for natural gas, with a spacious oven and easy-clean surfaces.",
+        "attributes": {
+          "Capacity": "5 burners",
+          "Warranty": "2 years",
+          "Fuel type": "Natural gas",
+          "Burners": "5",
+          "Finish": "Stainless steel"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/gas-cooker.webp",
+            "alt": "Stainless Gas Cooker 5 Burners · Natural gas",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "sku": "NH-FR-420",
+    "slug": "nova-no-frost-refrigerator-420l",
+    "name": "No Frost Refrigerator 420 L",
+    "category": "Cooling Appliances",
+    "description": "Spacious storage, balanced cooling and a modern finish designed for busy households.",
+    "price": "29999",
+    "compare_at_price": "32999",
+    "stock_qty": 7,
+    "badge": "Special offer",
+    "featured": true,
+    "image_url": "/images/products/refrigerator.webp",
+    "kind": "fridge",
+    "brand": "NOVA HOME",
+    "specifications": {
+      "Capacity": "420 L",
+      "Warranty": "2 years"
+    },
+    "variants": []
+  },
+  {
+    "sku": "NH-TV-55",
+    "slug": "nova-smart-tv-55-inch-4k",
+    "name": "Smart TV 55 inch 4K UHD",
+    "category": "Televisions",
+    "description": "A vivid 4K display, smart streaming apps and a slim bezel for a cinematic living room.",
+    "price": "21999",
+    "compare_at_price": null,
+    "stock_qty": 15,
+    "badge": "Popular",
+    "featured": true,
+    "image_url": "/images/products/television.webp",
+    "kind": "tv",
+    "brand": "NOVA HOME",
+    "specifications": {
+      "Capacity": "55″",
+      "Warranty": "2 years"
+    },
+    "variants": []
+  },
+  {
+    "sku": "NH-AF-6L",
+    "slug": "nova-digital-air-fryer-6l",
+    "name": "Digital Air Fryer 6 L",
+    "category": "Small Home Appliances",
+    "description": "Large-capacity air frying with easy digital controls and quick-clean cooking accessories.",
+    "price": "3499",
+    "compare_at_price": "3999",
+    "stock_qty": 35,
+    "badge": "Save 500 EGP",
+    "featured": false,
+    "image_url": "/images/products/air-fryer.webp",
+    "kind": "fryer",
+    "brand": "NOVA HOME",
+    "specifications": {
+      "Capacity": "6 L",
+      "Warranty": "2 years"
+    },
+    "variants": []
+  },
+  {
+    "sku": "NH-WH-50",
+    "slug": "nova-electric-water-heater-50l",
+    "name": "Electric Water Heater 50 L",
+    "category": "Water Heaters",
+    "description": "Dependable hot water with a practical capacity and a simple, durable design.",
+    "price": "4799",
+    "compare_at_price": null,
+    "stock_qty": 21,
+    "badge": null,
+    "featured": false,
+    "image_url": "/images/menu/water-heaters.webp",
+    "kind": "heater",
+    "brand": "NOVA HOME",
+    "specifications": {
+      "Capacity": "50 L",
+      "Warranty": "2 years"
+    },
+    "variants": []
+  },
+  {
+    "sku": "NH-MW-34",
+    "slug": "nova-digital-microwave-34l",
+    "name": "Digital Microwave 34 L",
+    "category": "Small Home Appliances",
+    "description": "A versatile microwave with digital controls, multiple power settings and roomy capacity.",
+    "price": "5299",
+    "compare_at_price": "5899",
+    "stock_qty": 16,
+    "badge": "New",
+    "featured": false,
+    "image_url": "/images/products/microwave.webp",
+    "kind": "microwave",
+    "brand": "NOVA HOME",
+    "specifications": {
+      "Capacity": "34 L",
+      "Warranty": "2 years"
+    },
+    "variants": []
+  },
+  {
+    "kind": "coffee",
+    "sku": "NH-COFFEE-9",
+    "slug": "nova-forma-espresso-machine",
+    "name": "Forma Espresso Machine",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "12499",
+    "stock_qty": 15,
+    "compare_at_price": "13999",
+    "featured": true,
+    "image_url": "/images/products/espresso-orange.webp",
+    "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 15-bar pump and removable 2 L tank.",
+    "specifications": {
+      "Capacity": "2 L",
+      "Feature": "Built-in grinder",
+      "Warranty": "2 years",
+      "Pump pressure": "15 bar"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "Burnt orange",
+        "sku": "NH-COFFEE-9-1",
+        "price": "12499",
+        "compare_at_price": "13999",
+        "stock_qty": 8,
+        "color_name": "Burnt orange",
+        "color_hex": "#df610b",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/espresso-orange.webp",
+        "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 15-bar pump and removable 2 L tank. Finish: Burnt orange.",
+        "attributes": {
+          "Capacity": "2 L",
+          "Feature": "Built-in grinder",
+          "Warranty": "2 years",
+          "Pump pressure": "15 bar",
+          "Finish": "Burnt orange"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/espresso-orange.webp",
+            "alt": "Forma Espresso Machine · Burnt orange",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Sage green",
+        "sku": "NH-COFFEE-9-2",
+        "price": "12899",
+        "compare_at_price": "14399",
+        "stock_qty": 4,
+        "color_name": "Sage green",
+        "color_hex": "#929c68",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/espresso-sage.webp",
+        "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 15-bar pump and removable 2 L tank. Finish: Sage green.",
+        "attributes": {
+          "Capacity": "2 L",
+          "Feature": "Built-in grinder",
+          "Warranty": "2 years",
+          "Pump pressure": "15 bar",
+          "Finish": "Sage green"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/espresso-sage.webp",
+            "alt": "Forma Espresso Machine · Sage green",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Vanilla cream",
+        "sku": "NH-COFFEE-9-3",
+        "price": "13299",
+        "compare_at_price": "14799",
+        "stock_qty": 3,
+        "color_name": "Vanilla cream",
+        "color_hex": "#f5e4c5",
+        "position": 2,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/espresso-cream.webp",
+        "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 15-bar pump and removable 2 L tank. Finish: Vanilla cream.",
+        "attributes": {
+          "Capacity": "2 L",
+          "Feature": "Built-in grinder",
+          "Warranty": "2 years",
+          "Pump pressure": "15 bar",
+          "Finish": "Vanilla cream"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/espresso-cream.webp",
+            "alt": "Forma Espresso Machine · Vanilla cream",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "coffee",
+    "sku": "NH-COFFEE-10",
+    "slug": "nova-pico-espresso-machine",
+    "name": "Pico Espresso Machine",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "9499",
+    "stock_qty": 12,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/espresso-sage.webp",
+    "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 15-bar pump and removable 1.5 L tank.",
+    "specifications": {
+      "Capacity": "1.5 L",
+      "Feature": "Built-in grinder",
+      "Warranty": "2 years",
+      "Pump pressure": "15 bar"
+    },
+    "badge": "New",
+    "variants": [
+      {
+        "title": "Sage green",
+        "sku": "NH-COFFEE-10-1",
+        "price": "9499",
+        "compare_at_price": null,
+        "stock_qty": 8,
+        "color_name": "Sage green",
+        "color_hex": "#929c68",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/espresso-sage.webp",
+        "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 15-bar pump and removable 1.5 L tank. Finish: Sage green.",
+        "attributes": {
+          "Capacity": "1.5 L",
+          "Feature": "Built-in grinder",
+          "Warranty": "2 years",
+          "Pump pressure": "15 bar",
+          "Finish": "Sage green"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/espresso-sage.webp",
+            "alt": "Pico Espresso Machine · Sage green",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Vanilla cream",
+        "sku": "NH-COFFEE-10-2",
+        "price": "9899",
+        "compare_at_price": null,
+        "stock_qty": 4,
+        "color_name": "Vanilla cream",
+        "color_hex": "#f5e4c5",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/espresso-cream.webp",
+        "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 15-bar pump and removable 1.5 L tank. Finish: Vanilla cream.",
+        "attributes": {
+          "Capacity": "1.5 L",
+          "Feature": "Built-in grinder",
+          "Warranty": "2 years",
+          "Pump pressure": "15 bar",
+          "Finish": "Vanilla cream"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/espresso-cream.webp",
+            "alt": "Pico Espresso Machine · Vanilla cream",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Burnt orange",
+        "sku": "NH-COFFEE-10-3",
+        "price": "10299",
+        "compare_at_price": null,
+        "stock_qty": 0,
+        "color_name": "Burnt orange",
+        "color_hex": "#df610b",
+        "position": 2,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/espresso-orange.webp",
+        "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 15-bar pump and removable 1.5 L tank. Finish: Burnt orange.",
+        "attributes": {
+          "Capacity": "1.5 L",
+          "Feature": "Built-in grinder",
+          "Warranty": "2 years",
+          "Pump pressure": "15 bar",
+          "Finish": "Burnt orange"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/espresso-orange.webp",
+            "alt": "Pico Espresso Machine · Burnt orange",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "coffee",
+    "sku": "NH-COFFEE-11",
+    "slug": "nova-linea-pro-espresso-machine",
+    "name": "Linea Pro Espresso Machine",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "16999",
+    "stock_qty": 15,
+    "compare_at_price": "18499",
+    "featured": false,
+    "image_url": "/images/products/espresso-cream.webp",
+    "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 19-bar pump and removable 2.4 L tank.",
+    "specifications": {
+      "Capacity": "2.4 L",
+      "Feature": "Built-in grinder",
+      "Warranty": "2 years",
+      "Pump pressure": "19 bar"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "Vanilla cream",
+        "sku": "NH-COFFEE-11-1",
+        "price": "16999",
+        "compare_at_price": "18499",
+        "stock_qty": 8,
+        "color_name": "Vanilla cream",
+        "color_hex": "#f5e4c5",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/espresso-cream.webp",
+        "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 19-bar pump and removable 2.4 L tank. Finish: Vanilla cream.",
+        "attributes": {
+          "Capacity": "2.4 L",
+          "Feature": "Built-in grinder",
+          "Warranty": "2 years",
+          "Pump pressure": "19 bar",
+          "Finish": "Vanilla cream"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/espresso-cream.webp",
+            "alt": "Linea Pro Espresso Machine · Vanilla cream",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Burnt orange",
+        "sku": "NH-COFFEE-11-2",
+        "price": "17399",
+        "compare_at_price": "18899",
+        "stock_qty": 4,
+        "color_name": "Burnt orange",
+        "color_hex": "#df610b",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/espresso-orange.webp",
+        "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 19-bar pump and removable 2.4 L tank. Finish: Burnt orange.",
+        "attributes": {
+          "Capacity": "2.4 L",
+          "Feature": "Built-in grinder",
+          "Warranty": "2 years",
+          "Pump pressure": "19 bar",
+          "Finish": "Burnt orange"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/espresso-orange.webp",
+            "alt": "Linea Pro Espresso Machine · Burnt orange",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Sage green",
+        "sku": "NH-COFFEE-11-3",
+        "price": "17799",
+        "compare_at_price": "19299",
+        "stock_qty": 3,
+        "color_name": "Sage green",
+        "color_hex": "#929c68",
+        "position": 2,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/espresso-sage.webp",
+        "description": "Grind beans for each cup, pull a single or double shot and steam milk with a dedicated wand. 19-bar pump and removable 2.4 L tank. Finish: Sage green.",
+        "attributes": {
+          "Capacity": "2.4 L",
+          "Feature": "Built-in grinder",
+          "Warranty": "2 years",
+          "Pump pressure": "19 bar",
+          "Finish": "Sage green"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/espresso-sage.webp",
+            "alt": "Linea Pro Espresso Machine · Sage green",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "fridge",
+    "sku": "NH-FRIDGE-12",
+    "slug": "nova-french-door-refrigerator-380-l",
+    "name": "French Door Refrigerator 380 L",
+    "brand": "NOVA HOME",
+    "category": "Cooling Appliances",
+    "price": "26999",
+    "stock_qty": 24,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/fridge-light.webp",
+    "description": "Keep produce crisp in humidity-controlled drawers with 380 L of storage and independently cooled compartments.",
+    "specifications": {
+      "Capacity": "380 L",
+      "Feature": "No frost",
+      "Warranty": "3 years",
+      "Noise level": "42 dB"
+    },
+    "badge": null,
+    "variants": [
+      {
+        "title": "Silver",
+        "sku": "NH-FRIDGE-12-1",
+        "price": "26999",
+        "compare_at_price": null,
+        "stock_qty": 4,
+        "color_name": "Silver",
+        "color_hex": "#c9c9c9",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/fridge-light.webp",
+        "description": "Keep produce crisp in humidity-controlled drawers with 380 L of storage and independently cooled compartments. Finish: Silver.",
+        "attributes": {
+          "Capacity": "380 L",
+          "Feature": "No frost",
+          "Warranty": "3 years",
+          "Noise level": "42 dB",
+          "Finish": "Silver"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/fridge-light.webp",
+            "alt": "French Door Refrigerator 380 L · Silver",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Graphite",
+        "sku": "NH-FRIDGE-12-2",
+        "price": "27599",
+        "compare_at_price": null,
+        "stock_qty": 8,
+        "color_name": "Graphite",
+        "color_hex": "#474747",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/fridge-graphite.webp",
+        "description": "Keep produce crisp in humidity-controlled drawers with 380 L of storage and independently cooled compartments. Finish: Graphite.",
+        "attributes": {
+          "Capacity": "380 L",
+          "Feature": "No frost",
+          "Warranty": "3 years",
+          "Noise level": "42 dB",
+          "Finish": "Graphite"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/fridge-graphite.webp",
+            "alt": "French Door Refrigerator 380 L · Graphite",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Champagne",
+        "sku": "NH-FRIDGE-12-3",
+        "price": "28199",
+        "compare_at_price": null,
+        "stock_qty": 12,
+        "color_name": "Champagne",
+        "color_hex": "#d1bda4",
+        "position": 2,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/fridge-champagne.webp",
+        "description": "Keep produce crisp in humidity-controlled drawers with 380 L of storage and independently cooled compartments. Finish: Champagne.",
+        "attributes": {
+          "Capacity": "380 L",
+          "Feature": "No frost",
+          "Warranty": "3 years",
+          "Noise level": "42 dB",
+          "Finish": "Champagne"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/fridge-champagne.webp",
+            "alt": "French Door Refrigerator 380 L · Champagne",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "fridge",
+    "sku": "NH-FRIDGE-13",
+    "slug": "nova-french-door-refrigerator-510-l",
+    "name": "French Door Refrigerator 510 L",
+    "brand": "NOVA HOME",
+    "category": "Cooling Appliances",
+    "price": "36999",
+    "stock_qty": 27,
+    "compare_at_price": "38999",
+    "featured": true,
+    "image_url": "/images/products/fridge-graphite.webp",
+    "description": "Keep produce crisp in humidity-controlled drawers with 510 L of storage and independently cooled compartments.",
+    "specifications": {
+      "Capacity": "510 L",
+      "Feature": "No frost",
+      "Warranty": "3 years",
+      "Noise level": "40 dB"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "Graphite",
+        "sku": "NH-FRIDGE-13-1",
+        "price": "36999",
+        "compare_at_price": "38999",
+        "stock_qty": 5,
+        "color_name": "Graphite",
+        "color_hex": "#474747",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/fridge-graphite.webp",
+        "description": "Keep produce crisp in humidity-controlled drawers with 510 L of storage and independently cooled compartments. Finish: Graphite.",
+        "attributes": {
+          "Capacity": "510 L",
+          "Feature": "No frost",
+          "Warranty": "3 years",
+          "Noise level": "40 dB",
+          "Finish": "Graphite"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/fridge-graphite.webp",
+            "alt": "French Door Refrigerator 510 L · Graphite",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Champagne",
+        "sku": "NH-FRIDGE-13-2",
+        "price": "37599",
+        "compare_at_price": "39599",
+        "stock_qty": 9,
+        "color_name": "Champagne",
+        "color_hex": "#d1bda4",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/fridge-champagne.webp",
+        "description": "Keep produce crisp in humidity-controlled drawers with 510 L of storage and independently cooled compartments. Finish: Champagne.",
+        "attributes": {
+          "Capacity": "510 L",
+          "Feature": "No frost",
+          "Warranty": "3 years",
+          "Noise level": "40 dB",
+          "Finish": "Champagne"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/fridge-champagne.webp",
+            "alt": "French Door Refrigerator 510 L · Champagne",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Silver",
+        "sku": "NH-FRIDGE-13-3",
+        "price": "38199",
+        "compare_at_price": "40199",
+        "stock_qty": 13,
+        "color_name": "Silver",
+        "color_hex": "#c9c9c9",
+        "position": 2,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/fridge-light.webp",
+        "description": "Keep produce crisp in humidity-controlled drawers with 510 L of storage and independently cooled compartments. Finish: Silver.",
+        "attributes": {
+          "Capacity": "510 L",
+          "Feature": "No frost",
+          "Warranty": "3 years",
+          "Noise level": "40 dB",
+          "Finish": "Silver"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/fridge-light.webp",
+            "alt": "French Door Refrigerator 510 L · Silver",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "fridge",
+    "sku": "NH-FRIDGE-14",
+    "slug": "nova-french-door-refrigerator-620-l",
+    "name": "French Door Refrigerator 620 L",
+    "brand": "NOVA HOME",
+    "category": "Cooling Appliances",
+    "price": "45699",
+    "stock_qty": 19,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/fridge-champagne.webp",
+    "description": "Keep produce crisp in humidity-controlled drawers with 620 L of storage and independently cooled compartments.",
+    "specifications": {
+      "Capacity": "620 L",
+      "Feature": "No frost",
+      "Warranty": "3 years",
+      "Noise level": "38 dB"
+    },
+    "badge": null,
+    "variants": [
+      {
+        "title": "Champagne",
+        "sku": "NH-FRIDGE-14-1",
+        "price": "45699",
+        "compare_at_price": null,
+        "stock_qty": 6,
+        "color_name": "Champagne",
+        "color_hex": "#d1bda4",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/fridge-champagne.webp",
+        "description": "Keep produce crisp in humidity-controlled drawers with 620 L of storage and independently cooled compartments. Finish: Champagne.",
+        "attributes": {
+          "Capacity": "620 L",
+          "Feature": "No frost",
+          "Warranty": "3 years",
+          "Noise level": "38 dB",
+          "Finish": "Champagne"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/fridge-champagne.webp",
+            "alt": "French Door Refrigerator 620 L · Champagne",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Silver",
+        "sku": "NH-FRIDGE-14-2",
+        "price": "46299",
+        "compare_at_price": null,
+        "stock_qty": 10,
+        "color_name": "Silver",
+        "color_hex": "#c9c9c9",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/fridge-light.webp",
+        "description": "Keep produce crisp in humidity-controlled drawers with 620 L of storage and independently cooled compartments. Finish: Silver.",
+        "attributes": {
+          "Capacity": "620 L",
+          "Feature": "No frost",
+          "Warranty": "3 years",
+          "Noise level": "38 dB",
+          "Finish": "Silver"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/fridge-light.webp",
+            "alt": "French Door Refrigerator 620 L · Silver",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Graphite",
+        "sku": "NH-FRIDGE-14-3",
+        "price": "46899",
+        "compare_at_price": null,
+        "stock_qty": 3,
+        "color_name": "Graphite",
+        "color_hex": "#474747",
+        "position": 2,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/fridge-graphite.webp",
+        "description": "Keep produce crisp in humidity-controlled drawers with 620 L of storage and independently cooled compartments. Finish: Graphite.",
+        "attributes": {
+          "Capacity": "620 L",
+          "Feature": "No frost",
+          "Warranty": "3 years",
+          "Noise level": "38 dB",
+          "Finish": "Graphite"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/fridge-graphite.webp",
+            "alt": "French Door Refrigerator 620 L · Graphite",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "washer",
+    "sku": "NH-WASHER-15",
+    "slug": "nova-steam-washing-machine-7-kg",
+    "name": "Steam Washing Machine 7 kg",
+    "brand": "NOVA HOME",
+    "category": "Washing Machines",
+    "price": "15999",
+    "stock_qty": 22,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/washer-light.webp",
+    "description": "A 7 kg front loader with a 15-minute quick wash, steam refresh and 1000 rpm spin cycle.",
+    "specifications": {
+      "Capacity": "7 kg",
+      "Feature": "Steam refresh",
+      "Warranty": "2 years",
+      "Spin speed": "1000 rpm"
+    },
+    "badge": null,
+    "variants": [
+      {
+        "title": "Porcelain white",
+        "sku": "NH-WASHER-15-1",
+        "price": "15999",
+        "compare_at_price": null,
+        "stock_qty": 7,
+        "color_name": "Porcelain white",
+        "color_hex": "#faf9f2",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/washer-light.webp",
+        "description": "A 7 kg front loader with a 15-minute quick wash, steam refresh and 1000 rpm spin cycle. Finish: Porcelain white.",
+        "attributes": {
+          "Capacity": "7 kg",
+          "Feature": "Steam refresh",
+          "Warranty": "2 years",
+          "Spin speed": "1000 rpm",
+          "Finish": "Porcelain white"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/washer-light.webp",
+            "alt": "Steam Washing Machine 7 kg · Porcelain white",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Graphite",
+        "sku": "NH-WASHER-15-2",
+        "price": "16599",
+        "compare_at_price": null,
+        "stock_qty": 11,
+        "color_name": "Graphite",
+        "color_hex": "#474747",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/washer-graphite.webp",
+        "description": "A 7 kg front loader with a 15-minute quick wash, steam refresh and 1000 rpm spin cycle. Finish: Graphite.",
+        "attributes": {
+          "Capacity": "7 kg",
+          "Feature": "Steam refresh",
+          "Warranty": "2 years",
+          "Spin speed": "1000 rpm",
+          "Finish": "Graphite"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/washer-graphite.webp",
+            "alt": "Steam Washing Machine 7 kg · Graphite",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Champagne",
+        "sku": "NH-WASHER-15-3",
+        "price": "17199",
+        "compare_at_price": null,
+        "stock_qty": 4,
+        "color_name": "Champagne",
+        "color_hex": "#d1bda4",
+        "position": 2,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/washer-champagne.webp",
+        "description": "A 7 kg front loader with a 15-minute quick wash, steam refresh and 1000 rpm spin cycle. Finish: Champagne.",
+        "attributes": {
+          "Capacity": "7 kg",
+          "Feature": "Steam refresh",
+          "Warranty": "2 years",
+          "Spin speed": "1000 rpm",
+          "Finish": "Champagne"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/washer-champagne.webp",
+            "alt": "Steam Washing Machine 7 kg · Champagne",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "washer",
+    "sku": "NH-WASHER-16",
+    "slug": "nova-steam-washing-machine-9-kg",
+    "name": "Steam Washing Machine 9 kg",
+    "brand": "NOVA HOME",
+    "category": "Washing Machines",
+    "price": "22699",
+    "stock_qty": 25,
+    "compare_at_price": "24699",
+    "featured": true,
+    "image_url": "/images/products/washer-graphite.webp",
+    "description": "A 9 kg front loader with a 15-minute quick wash, steam refresh and 1200 rpm spin cycle.",
+    "specifications": {
+      "Capacity": "9 kg",
+      "Feature": "Steam refresh",
+      "Warranty": "3 years",
+      "Spin speed": "1200 rpm"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "Graphite",
+        "sku": "NH-WASHER-16-1",
+        "price": "22699",
+        "compare_at_price": "24699",
+        "stock_qty": 8,
+        "color_name": "Graphite",
+        "color_hex": "#474747",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/washer-graphite.webp",
+        "description": "A 9 kg front loader with a 15-minute quick wash, steam refresh and 1200 rpm spin cycle. Finish: Graphite.",
+        "attributes": {
+          "Capacity": "9 kg",
+          "Feature": "Steam refresh",
+          "Warranty": "3 years",
+          "Spin speed": "1200 rpm",
+          "Finish": "Graphite"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/washer-graphite.webp",
+            "alt": "Steam Washing Machine 9 kg · Graphite",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Champagne",
+        "sku": "NH-WASHER-16-2",
+        "price": "23299",
+        "compare_at_price": "25299",
+        "stock_qty": 12,
+        "color_name": "Champagne",
+        "color_hex": "#d1bda4",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/washer-champagne.webp",
+        "description": "A 9 kg front loader with a 15-minute quick wash, steam refresh and 1200 rpm spin cycle. Finish: Champagne.",
+        "attributes": {
+          "Capacity": "9 kg",
+          "Feature": "Steam refresh",
+          "Warranty": "3 years",
+          "Spin speed": "1200 rpm",
+          "Finish": "Champagne"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/washer-champagne.webp",
+            "alt": "Steam Washing Machine 9 kg · Champagne",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Porcelain white",
+        "sku": "NH-WASHER-16-3",
+        "price": "23899",
+        "compare_at_price": "25899",
+        "stock_qty": 5,
+        "color_name": "Porcelain white",
+        "color_hex": "#faf9f2",
+        "position": 2,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/washer-light.webp",
+        "description": "A 9 kg front loader with a 15-minute quick wash, steam refresh and 1200 rpm spin cycle. Finish: Porcelain white.",
+        "attributes": {
+          "Capacity": "9 kg",
+          "Feature": "Steam refresh",
+          "Warranty": "3 years",
+          "Spin speed": "1200 rpm",
+          "Finish": "Porcelain white"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/washer-light.webp",
+            "alt": "Steam Washing Machine 9 kg · Porcelain white",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "washer",
+    "sku": "NH-WASHER-17",
+    "slug": "nova-steam-washing-machine-11-kg",
+    "name": "Steam Washing Machine 11 kg",
+    "brand": "NOVA HOME",
+    "category": "Washing Machines",
+    "price": "28399",
+    "stock_qty": 28,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/washer-champagne.webp",
+    "description": "A 11 kg front loader with a 15-minute quick wash, steam refresh and 1400 rpm spin cycle.",
+    "specifications": {
+      "Capacity": "11 kg",
+      "Feature": "Steam refresh",
+      "Warranty": "3 years",
+      "Spin speed": "1400 rpm"
+    },
+    "badge": null,
+    "variants": [
+      {
+        "title": "Champagne",
+        "sku": "NH-WASHER-17-1",
+        "price": "28399",
+        "compare_at_price": null,
+        "stock_qty": 9,
+        "color_name": "Champagne",
+        "color_hex": "#d1bda4",
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/washer-champagne.webp",
+        "description": "A 11 kg front loader with a 15-minute quick wash, steam refresh and 1400 rpm spin cycle. Finish: Champagne.",
+        "attributes": {
+          "Capacity": "11 kg",
+          "Feature": "Steam refresh",
+          "Warranty": "3 years",
+          "Spin speed": "1400 rpm",
+          "Finish": "Champagne"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/washer-champagne.webp",
+            "alt": "Steam Washing Machine 11 kg · Champagne",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Porcelain white",
+        "sku": "NH-WASHER-17-2",
+        "price": "28999",
+        "compare_at_price": null,
+        "stock_qty": 13,
+        "color_name": "Porcelain white",
+        "color_hex": "#faf9f2",
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/washer-light.webp",
+        "description": "A 11 kg front loader with a 15-minute quick wash, steam refresh and 1400 rpm spin cycle. Finish: Porcelain white.",
+        "attributes": {
+          "Capacity": "11 kg",
+          "Feature": "Steam refresh",
+          "Warranty": "3 years",
+          "Spin speed": "1400 rpm",
+          "Finish": "Porcelain white"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/washer-light.webp",
+            "alt": "Steam Washing Machine 11 kg · Porcelain white",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Graphite",
+        "sku": "NH-WASHER-17-3",
+        "price": "29599",
+        "compare_at_price": null,
+        "stock_qty": 6,
+        "color_name": "Graphite",
+        "color_hex": "#474747",
+        "position": 2,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/washer-graphite.webp",
+        "description": "A 11 kg front loader with a 15-minute quick wash, steam refresh and 1400 rpm spin cycle. Finish: Graphite.",
+        "attributes": {
+          "Capacity": "11 kg",
+          "Feature": "Steam refresh",
+          "Warranty": "3 years",
+          "Spin speed": "1400 rpm",
+          "Finish": "Graphite"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/washer-graphite.webp",
+            "alt": "Steam Washing Machine 11 kg · Graphite",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "ac",
+    "sku": "NH-AC-18",
+    "slug": "nova-breeze-inverter-ac-2-25-hp",
+    "name": "Breeze Inverter AC 2.25 HP",
+    "brand": "NOVA HOME",
+    "category": "Air Conditioners",
+    "price": "29999",
+    "stock_qty": 13,
+    "compare_at_price": "30499",
+    "featured": false,
+    "image_url": "/images/products/air-conditioner.webp",
+    "description": "A wall-mounted air conditioner with a washable dust filter and a low-noise night mode.",
+    "specifications": {
+      "Capacity": "2.25 HP",
+      "Feature": "Sleep timer",
+      "Warranty": "3 years"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "Cooling only",
+        "sku": "NH-AC-18-1",
+        "price": "29999",
+        "compare_at_price": "30499",
+        "stock_qty": 10,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/air-conditioner.webp",
+        "description": "A wall-mounted air conditioner with a washable dust filter and a low-noise night mode. Mode: Cooling only.",
+        "attributes": {
+          "Capacity": "2.25 HP",
+          "Feature": "Sleep timer",
+          "Warranty": "3 years",
+          "Mode": "Cooling only"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/air-conditioner.webp",
+            "alt": "Breeze Inverter AC 2.25 HP · Cooling only",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Heating & cooling",
+        "sku": "NH-AC-18-2",
+        "price": "30499",
+        "compare_at_price": "30999",
+        "stock_qty": 3,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/air-conditioner.webp",
+        "description": "A wall-mounted air conditioner with a washable dust filter and a low-noise night mode. Mode: Heating & cooling.",
+        "attributes": {
+          "Capacity": "2.25 HP",
+          "Feature": "Sleep timer",
+          "Warranty": "3 years",
+          "Mode": "Heating & cooling"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/air-conditioner.webp",
+            "alt": "Breeze Inverter AC 2.25 HP · Heating & cooling",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "ac",
+    "sku": "NH-AC-19",
+    "slug": "nova-breeze-inverter-ac-3-hp",
+    "name": "Breeze Inverter AC 3 HP",
+    "brand": "NOVA HOME",
+    "category": "Air Conditioners",
+    "price": "36899",
+    "stock_qty": 15,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/air-conditioner.webp",
+    "description": "A wall-mounted air conditioner with a washable dust filter and a low-noise night mode.",
+    "specifications": {
+      "Capacity": "3 HP",
+      "Feature": "Sleep timer",
+      "Warranty": "3 years"
+    },
+    "badge": "New",
+    "variants": [
+      {
+        "title": "Cooling only",
+        "sku": "NH-AC-19-1",
+        "price": "36899",
+        "compare_at_price": null,
+        "stock_qty": 11,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/air-conditioner.webp",
+        "description": "A wall-mounted air conditioner with a washable dust filter and a low-noise night mode. Mode: Cooling only.",
+        "attributes": {
+          "Capacity": "3 HP",
+          "Feature": "Sleep timer",
+          "Warranty": "3 years",
+          "Mode": "Cooling only"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/air-conditioner.webp",
+            "alt": "Breeze Inverter AC 3 HP · Cooling only",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Heating & cooling",
+        "sku": "NH-AC-19-2",
+        "price": "37399",
+        "compare_at_price": null,
+        "stock_qty": 4,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/air-conditioner.webp",
+        "description": "A wall-mounted air conditioner with a washable dust filter and a low-noise night mode. Mode: Heating & cooling.",
+        "attributes": {
+          "Capacity": "3 HP",
+          "Feature": "Sleep timer",
+          "Warranty": "3 years",
+          "Mode": "Heating & cooling"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/air-conditioner.webp",
+            "alt": "Breeze Inverter AC 3 HP · Heating & cooling",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "tv",
+    "sku": "NH-TV-20",
+    "slug": "nova-cinema-4k-smart-tv-43-inch",
+    "name": "Cinema 4K Smart TV 43 inch",
+    "brand": "NOVA HOME",
+    "category": "Televisions",
+    "price": "15299",
+    "stock_qty": 17,
+    "compare_at_price": "15799",
+    "featured": false,
+    "image_url": "/images/products/television.webp",
+    "description": "A thin-bezel 4K panel with HDR playback, dual speakers and three HDMI ports.",
+    "specifications": {
+      "Capacity": "43 inch",
+      "Feature": "HDR10",
+      "Warranty": "2 years"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "60 Hz",
+        "sku": "NH-TV-20-1",
+        "price": "15299",
+        "compare_at_price": "15799",
+        "stock_qty": 12,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/television.webp",
+        "description": "A thin-bezel 4K panel with HDR playback, dual speakers and three HDMI ports. Refresh rate: 60 Hz.",
+        "attributes": {
+          "Capacity": "43 inch",
+          "Feature": "HDR10",
+          "Warranty": "2 years",
+          "Refresh rate": "60 Hz"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/television.webp",
+            "alt": "Cinema 4K Smart TV 43 inch · 60 Hz",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "120 Hz",
+        "sku": "NH-TV-20-2",
+        "price": "17799",
+        "compare_at_price": "18299",
+        "stock_qty": 5,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/television.webp",
+        "description": "A thin-bezel 4K panel with HDR playback, dual speakers and three HDMI ports. Refresh rate: 120 Hz.",
+        "attributes": {
+          "Capacity": "43 inch",
+          "Feature": "HDR10",
+          "Warranty": "2 years",
+          "Refresh rate": "120 Hz"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/television.webp",
+            "alt": "Cinema 4K Smart TV 43 inch · 120 Hz",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "tv",
+    "sku": "NH-TV-21",
+    "slug": "nova-cinema-4k-smart-tv-65-inch",
+    "name": "Cinema 4K Smart TV 65 inch",
+    "brand": "NOVA HOME",
+    "category": "Televisions",
+    "price": "25299",
+    "stock_qty": 19,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/television.webp",
+    "description": "A thin-bezel 4K panel with HDR playback, dual speakers and three HDMI ports.",
+    "specifications": {
+      "Capacity": "65 inch",
+      "Feature": "HDR10",
+      "Warranty": "3 years"
+    },
+    "badge": null,
+    "variants": [
+      {
+        "title": "60 Hz",
+        "sku": "NH-TV-21-1",
+        "price": "25299",
+        "compare_at_price": null,
+        "stock_qty": 13,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/television.webp",
+        "description": "A thin-bezel 4K panel with HDR playback, dual speakers and three HDMI ports. Refresh rate: 60 Hz.",
+        "attributes": {
+          "Capacity": "65 inch",
+          "Feature": "HDR10",
+          "Warranty": "3 years",
+          "Refresh rate": "60 Hz"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/television.webp",
+            "alt": "Cinema 4K Smart TV 65 inch · 60 Hz",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "120 Hz",
+        "sku": "NH-TV-21-2",
+        "price": "27799",
+        "compare_at_price": null,
+        "stock_qty": 6,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/television.webp",
+        "description": "A thin-bezel 4K panel with HDR playback, dual speakers and three HDMI ports. Refresh rate: 120 Hz.",
+        "attributes": {
+          "Capacity": "65 inch",
+          "Feature": "HDR10",
+          "Warranty": "3 years",
+          "Refresh rate": "120 Hz"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/television.webp",
+            "alt": "Cinema 4K Smart TV 65 inch · 120 Hz",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "tv",
+    "sku": "NH-TV-22",
+    "slug": "nova-cinema-4k-smart-tv-75-inch",
+    "name": "Cinema 4K Smart TV 75 inch",
+    "brand": "NOVA HOME",
+    "category": "Televisions",
+    "price": "35299",
+    "stock_qty": 10,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/television.webp",
+    "description": "A thin-bezel 4K panel with HDR playback, dual speakers and three HDMI ports.",
+    "specifications": {
+      "Capacity": "75 inch",
+      "Feature": "HDR10",
+      "Warranty": "3 years"
+    },
+    "badge": "New",
+    "variants": [
+      {
+        "title": "60 Hz",
+        "sku": "NH-TV-22-1",
+        "price": "35299",
+        "compare_at_price": null,
+        "stock_qty": 3,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/television.webp",
+        "description": "A thin-bezel 4K panel with HDR playback, dual speakers and three HDMI ports. Refresh rate: 60 Hz.",
+        "attributes": {
+          "Capacity": "75 inch",
+          "Feature": "HDR10",
+          "Warranty": "3 years",
+          "Refresh rate": "60 Hz"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/television.webp",
+            "alt": "Cinema 4K Smart TV 75 inch · 60 Hz",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "120 Hz",
+        "sku": "NH-TV-22-2",
+        "price": "37799",
+        "compare_at_price": null,
+        "stock_qty": 7,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/television.webp",
+        "description": "A thin-bezel 4K panel with HDR playback, dual speakers and three HDMI ports. Refresh rate: 120 Hz.",
+        "attributes": {
+          "Capacity": "75 inch",
+          "Feature": "HDR10",
+          "Warranty": "3 years",
+          "Refresh rate": "120 Hz"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/television.webp",
+            "alt": "Cinema 4K Smart TV 75 inch · 120 Hz",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "heater",
+    "sku": "NH-HEATER-23",
+    "slug": "nova-eco-electric-water-heater-30-l",
+    "name": "Eco Electric Water Heater 30 L",
+    "brand": "NOVA HOME",
+    "category": "Water Heaters",
+    "price": "3999",
+    "stock_qty": 12,
+    "compare_at_price": "4499",
+    "featured": false,
+    "image_url": "/images/products/../menu/water-heaters.webp",
+    "description": "An insulated wall-mounted cylinder with an adjustable thermostat and temperature gauge.",
+    "specifications": {
+      "Capacity": "30 L",
+      "Feature": "Thermal insulation",
+      "Warranty": "2 years"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "1500 W",
+        "sku": "NH-HEATER-23-1",
+        "price": "3999",
+        "compare_at_price": "4499",
+        "stock_qty": 4,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/../menu/water-heaters.webp",
+        "description": "An insulated wall-mounted cylinder with an adjustable thermostat and temperature gauge. Power: 1500 W.",
+        "attributes": {
+          "Capacity": "30 L",
+          "Feature": "Thermal insulation",
+          "Warranty": "2 years",
+          "Power": "1500 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/../menu/water-heaters.webp",
+            "alt": "Eco Electric Water Heater 30 L · 1500 W",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "2000 W",
+        "sku": "NH-HEATER-23-2",
+        "price": "4499",
+        "compare_at_price": "4999",
+        "stock_qty": 8,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/../menu/water-heaters.webp",
+        "description": "An insulated wall-mounted cylinder with an adjustable thermostat and temperature gauge. Power: 2000 W.",
+        "attributes": {
+          "Capacity": "30 L",
+          "Feature": "Thermal insulation",
+          "Warranty": "2 years",
+          "Power": "2000 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/../menu/water-heaters.webp",
+            "alt": "Eco Electric Water Heater 30 L · 2000 W",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "heater",
+    "sku": "NH-HEATER-24",
+    "slug": "nova-eco-electric-water-heater-80-l",
+    "name": "Eco Electric Water Heater 80 L",
+    "brand": "NOVA HOME",
+    "category": "Water Heaters",
+    "price": "5999",
+    "stock_qty": 14,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/../menu/water-heaters.webp",
+    "description": "An insulated wall-mounted cylinder with an adjustable thermostat and temperature gauge.",
+    "specifications": {
+      "Capacity": "80 L",
+      "Feature": "Thermal insulation",
+      "Warranty": "2 years"
+    },
+    "badge": null,
+    "variants": [
+      {
+        "title": "1500 W",
+        "sku": "NH-HEATER-24-1",
+        "price": "5999",
+        "compare_at_price": null,
+        "stock_qty": 5,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/../menu/water-heaters.webp",
+        "description": "An insulated wall-mounted cylinder with an adjustable thermostat and temperature gauge. Power: 1500 W.",
+        "attributes": {
+          "Capacity": "80 L",
+          "Feature": "Thermal insulation",
+          "Warranty": "2 years",
+          "Power": "1500 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/../menu/water-heaters.webp",
+            "alt": "Eco Electric Water Heater 80 L · 1500 W",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "2000 W",
+        "sku": "NH-HEATER-24-2",
+        "price": "6499",
+        "compare_at_price": null,
+        "stock_qty": 9,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/../menu/water-heaters.webp",
+        "description": "An insulated wall-mounted cylinder with an adjustable thermostat and temperature gauge. Power: 2000 W.",
+        "attributes": {
+          "Capacity": "80 L",
+          "Feature": "Thermal insulation",
+          "Warranty": "2 years",
+          "Power": "2000 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/../menu/water-heaters.webp",
+            "alt": "Eco Electric Water Heater 80 L · 2000 W",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "cooker",
+    "sku": "NH-COOKER-25",
+    "slug": "nova-chef-gas-cooker-80-cm",
+    "name": "Chef Gas Cooker 80 cm",
+    "brand": "NOVA HOME",
+    "category": "Cookers",
+    "price": "15499",
+    "stock_qty": 16,
+    "compare_at_price": "15999",
+    "featured": false,
+    "image_url": "/images/products/gas-cooker.webp",
+    "description": "Five gas burners, cast iron pan supports and a fan-assisted oven with a removable glass door.",
+    "specifications": {
+      "Capacity": "80 cm",
+      "Feature": "Fan oven",
+      "Warranty": "2 years"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "LPG",
+        "sku": "NH-COOKER-25-1",
+        "price": "15499",
+        "compare_at_price": "15999",
+        "stock_qty": 6,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/gas-cooker.webp",
+        "description": "Five gas burners, cast iron pan supports and a fan-assisted oven with a removable glass door. Fuel type: LPG.",
+        "attributes": {
+          "Capacity": "80 cm",
+          "Feature": "Fan oven",
+          "Warranty": "2 years",
+          "Fuel type": "LPG"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/gas-cooker.webp",
+            "alt": "Chef Gas Cooker 80 cm · LPG",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Natural gas",
+        "sku": "NH-COOKER-25-2",
+        "price": "15999",
+        "compare_at_price": "16499",
+        "stock_qty": 10,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/gas-cooker.webp",
+        "description": "Five gas burners, cast iron pan supports and a fan-assisted oven with a removable glass door. Fuel type: Natural gas.",
+        "attributes": {
+          "Capacity": "80 cm",
+          "Feature": "Fan oven",
+          "Warranty": "2 years",
+          "Fuel type": "Natural gas"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/gas-cooker.webp",
+            "alt": "Chef Gas Cooker 80 cm · Natural gas",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "cooker",
+    "sku": "NH-COOKER-26",
+    "slug": "nova-chef-gas-cooker-90-cm",
+    "name": "Chef Gas Cooker 90 cm",
+    "brand": "NOVA HOME",
+    "category": "Cookers",
+    "price": "17099",
+    "stock_qty": 18,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/gas-cooker.webp",
+    "description": "Five gas burners, cast iron pan supports and a fan-assisted oven with a removable glass door.",
+    "specifications": {
+      "Capacity": "90 cm",
+      "Feature": "Fan oven",
+      "Warranty": "2 years"
+    },
+    "badge": null,
+    "variants": [
+      {
+        "title": "LPG",
+        "sku": "NH-COOKER-26-1",
+        "price": "17099",
+        "compare_at_price": null,
+        "stock_qty": 7,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/gas-cooker.webp",
+        "description": "Five gas burners, cast iron pan supports and a fan-assisted oven with a removable glass door. Fuel type: LPG.",
+        "attributes": {
+          "Capacity": "90 cm",
+          "Feature": "Fan oven",
+          "Warranty": "2 years",
+          "Fuel type": "LPG"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/gas-cooker.webp",
+            "alt": "Chef Gas Cooker 90 cm · LPG",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Natural gas",
+        "sku": "NH-COOKER-26-2",
+        "price": "17599",
+        "compare_at_price": null,
+        "stock_qty": 11,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/gas-cooker.webp",
+        "description": "Five gas burners, cast iron pan supports and a fan-assisted oven with a removable glass door. Fuel type: Natural gas.",
+        "attributes": {
+          "Capacity": "90 cm",
+          "Feature": "Fan oven",
+          "Warranty": "2 years",
+          "Fuel type": "Natural gas"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/gas-cooker.webp",
+            "alt": "Chef Gas Cooker 90 cm · Natural gas",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "microwave",
+    "sku": "NH-MICROWAVE-27",
+    "slug": "nova-convection-microwave-25-l",
+    "name": "Convection Microwave 25 L",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "4999",
+    "stock_qty": 20,
+    "compare_at_price": "5499",
+    "featured": false,
+    "image_url": "/images/products/compact-microwave.webp",
+    "description": "A combination microwave and convection oven with a removable glass turntable.",
+    "specifications": {
+      "Capacity": "25 L",
+      "Feature": "Defrost by weight",
+      "Warranty": "2 years"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "800 W",
+        "sku": "NH-MICROWAVE-27-1",
+        "price": "4999",
+        "compare_at_price": "5499",
+        "stock_qty": 8,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/compact-microwave.webp",
+        "description": "A combination microwave and convection oven with a removable glass turntable. Power: 800 W.",
+        "attributes": {
+          "Capacity": "25 L",
+          "Feature": "Defrost by weight",
+          "Warranty": "2 years",
+          "Power": "800 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/compact-microwave.webp",
+            "alt": "Convection Microwave 25 L · 800 W",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "1000 W",
+        "sku": "NH-MICROWAVE-27-2",
+        "price": "5499",
+        "compare_at_price": "5999",
+        "stock_qty": 12,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/compact-microwave.webp",
+        "description": "A combination microwave and convection oven with a removable glass turntable. Power: 1000 W.",
+        "attributes": {
+          "Capacity": "25 L",
+          "Feature": "Defrost by weight",
+          "Warranty": "2 years",
+          "Power": "1000 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/compact-microwave.webp",
+            "alt": "Convection Microwave 25 L · 1000 W",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "microwave",
+    "sku": "NH-MICROWAVE-28",
+    "slug": "nova-convection-microwave-32-l",
+    "name": "Convection Microwave 32 L",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "6599",
+    "stock_qty": 22,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/compact-microwave.webp",
+    "description": "A combination microwave and convection oven with a removable glass turntable.",
+    "specifications": {
+      "Capacity": "32 L",
+      "Feature": "Defrost by weight",
+      "Warranty": "2 years"
+    },
+    "badge": "New",
+    "variants": [
+      {
+        "title": "800 W",
+        "sku": "NH-MICROWAVE-28-1",
+        "price": "6599",
+        "compare_at_price": null,
+        "stock_qty": 9,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/compact-microwave.webp",
+        "description": "A combination microwave and convection oven with a removable glass turntable. Power: 800 W.",
+        "attributes": {
+          "Capacity": "32 L",
+          "Feature": "Defrost by weight",
+          "Warranty": "2 years",
+          "Power": "800 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/compact-microwave.webp",
+            "alt": "Convection Microwave 32 L · 800 W",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "1000 W",
+        "sku": "NH-MICROWAVE-28-2",
+        "price": "7099",
+        "compare_at_price": null,
+        "stock_qty": 13,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/compact-microwave.webp",
+        "description": "A combination microwave and convection oven with a removable glass turntable. Power: 1000 W.",
+        "attributes": {
+          "Capacity": "32 L",
+          "Feature": "Defrost by weight",
+          "Warranty": "2 years",
+          "Power": "1000 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/compact-microwave.webp",
+            "alt": "Convection Microwave 32 L · 1000 W",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "twin",
+    "sku": "NH-TWIN-29",
+    "slug": "nova-twin-basket-air-fryer-8-l",
+    "name": "Twin Basket Air Fryer 8 L",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "5299",
+    "stock_qty": 13,
+    "compare_at_price": "5799",
+    "featured": false,
+    "image_url": "/images/products/double-fryer.webp",
+    "description": "Two independently timed baskets finish together, with removable racks for easy cleanup.",
+    "specifications": {
+      "Capacity": "8 L",
+      "Feature": "Sync finish",
+      "Warranty": "2 years"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "Standard",
+        "sku": "NH-TWIN-29-1",
+        "price": "5299",
+        "compare_at_price": "5799",
+        "stock_qty": 10,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/double-fryer.webp",
+        "description": "Two independently timed baskets finish together, with removable racks for easy cleanup. Bundle: Standard.",
+        "attributes": {
+          "Capacity": "8 L",
+          "Feature": "Sync finish",
+          "Warranty": "2 years",
+          "Bundle": "Standard"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/double-fryer.webp",
+            "alt": "Twin Basket Air Fryer 8 L · Standard",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Extra rack set",
+        "sku": "NH-TWIN-29-2",
+        "price": "5799",
+        "compare_at_price": "6299",
+        "stock_qty": 3,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/double-fryer.webp",
+        "description": "Two independently timed baskets finish together, with removable racks for easy cleanup. Bundle: Extra rack set.",
+        "attributes": {
+          "Capacity": "8 L",
+          "Feature": "Sync finish",
+          "Warranty": "2 years",
+          "Bundle": "Extra rack set"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/double-fryer.webp",
+            "alt": "Twin Basket Air Fryer 8 L · Extra rack set",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "twin",
+    "sku": "NH-TWIN-30",
+    "slug": "nova-twin-basket-air-fryer-10-l",
+    "name": "Twin Basket Air Fryer 10 L",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "6899",
+    "stock_qty": 15,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/double-fryer.webp",
+    "description": "Two independently timed baskets finish together, with removable racks for easy cleanup.",
+    "specifications": {
+      "Capacity": "10 L",
+      "Feature": "Sync finish",
+      "Warranty": "2 years"
+    },
+    "badge": null,
+    "variants": [
+      {
+        "title": "Standard",
+        "sku": "NH-TWIN-30-1",
+        "price": "6899",
+        "compare_at_price": null,
+        "stock_qty": 11,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/double-fryer.webp",
+        "description": "Two independently timed baskets finish together, with removable racks for easy cleanup. Bundle: Standard.",
+        "attributes": {
+          "Capacity": "10 L",
+          "Feature": "Sync finish",
+          "Warranty": "2 years",
+          "Bundle": "Standard"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/double-fryer.webp",
+            "alt": "Twin Basket Air Fryer 10 L · Standard",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "Extra rack set",
+        "sku": "NH-TWIN-30-2",
+        "price": "7399",
+        "compare_at_price": null,
+        "stock_qty": 4,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/double-fryer.webp",
+        "description": "Two independently timed baskets finish together, with removable racks for easy cleanup. Bundle: Extra rack set.",
+        "attributes": {
+          "Capacity": "10 L",
+          "Feature": "Sync finish",
+          "Warranty": "2 years",
+          "Bundle": "Extra rack set"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/double-fryer.webp",
+            "alt": "Twin Basket Air Fryer 10 L · Extra rack set",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "blender",
+    "sku": "NH-BLENDER-31",
+    "slug": "nova-studio-glass-blender-1-5-l",
+    "name": "Studio Glass Blender 1.5 L",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "2399",
+    "stock_qty": 17,
+    "compare_at_price": "2899",
+    "featured": false,
+    "image_url": "/images/products/cream-blender.webp",
+    "description": "A glass jug with a pouring spout, pulse control and stainless steel blades.",
+    "specifications": {
+      "Capacity": "1.5 L",
+      "Feature": "Pulse control",
+      "Warranty": "2 years"
+    },
+    "badge": "Special offer",
+    "variants": [
+      {
+        "title": "600 W",
+        "sku": "NH-BLENDER-31-1",
+        "price": "2399",
+        "compare_at_price": "2899",
+        "stock_qty": 12,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/cream-blender.webp",
+        "description": "A glass jug with a pouring spout, pulse control and stainless steel blades. Power: 600 W.",
+        "attributes": {
+          "Capacity": "1.5 L",
+          "Feature": "Pulse control",
+          "Warranty": "2 years",
+          "Power": "600 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/cream-blender.webp",
+            "alt": "Studio Glass Blender 1.5 L · 600 W",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "900 W",
+        "sku": "NH-BLENDER-31-2",
+        "price": "2899",
+        "compare_at_price": "3399",
+        "stock_qty": 5,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/cream-blender.webp",
+        "description": "A glass jug with a pouring spout, pulse control and stainless steel blades. Power: 900 W.",
+        "attributes": {
+          "Capacity": "1.5 L",
+          "Feature": "Pulse control",
+          "Warranty": "2 years",
+          "Power": "900 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/cream-blender.webp",
+            "alt": "Studio Glass Blender 1.5 L · 900 W",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "blender",
+    "sku": "NH-BLENDER-32",
+    "slug": "nova-studio-glass-blender-2-l",
+    "name": "Studio Glass Blender 2 L",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "3999",
+    "stock_qty": 19,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/cream-blender.webp",
+    "description": "A glass jug with a pouring spout, pulse control and stainless steel blades.",
+    "specifications": {
+      "Capacity": "2 L",
+      "Feature": "Pulse control",
+      "Warranty": "2 years"
+    },
+    "badge": null,
+    "variants": [
+      {
+        "title": "600 W",
+        "sku": "NH-BLENDER-32-1",
+        "price": "3999",
+        "compare_at_price": null,
+        "stock_qty": 13,
+        "color_name": null,
+        "color_hex": null,
+        "position": 0,
+        "is_default": true,
+        "is_active": true,
+        "image_url": "/images/products/cream-blender.webp",
+        "description": "A glass jug with a pouring spout, pulse control and stainless steel blades. Power: 600 W.",
+        "attributes": {
+          "Capacity": "2 L",
+          "Feature": "Pulse control",
+          "Warranty": "2 years",
+          "Power": "600 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/cream-blender.webp",
+            "alt": "Studio Glass Blender 2 L · 600 W",
+            "sort_order": 0
+          }
+        ]
+      },
+      {
+        "title": "900 W",
+        "sku": "NH-BLENDER-32-2",
+        "price": "4499",
+        "compare_at_price": null,
+        "stock_qty": 6,
+        "color_name": null,
+        "color_hex": null,
+        "position": 1,
+        "is_default": false,
+        "is_active": true,
+        "image_url": "/images/products/cream-blender.webp",
+        "description": "A glass jug with a pouring spout, pulse control and stainless steel blades. Power: 900 W.",
+        "attributes": {
+          "Capacity": "2 L",
+          "Feature": "Pulse control",
+          "Warranty": "2 years",
+          "Power": "900 W"
+        },
+        "media": [
+          {
+            "type": "image",
+            "url": "/images/products/cream-blender.webp",
+            "alt": "Studio Glass Blender 2 L · 900 W",
+            "sort_order": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "vacuum",
+    "sku": "NH-VACUUM-33",
+    "slug": "nova-glide-canister-vacuum",
+    "name": "Glide Canister Vacuum",
+    "brand": "NOVA HOME",
+    "category": "Small Home Appliances",
+    "price": "3599",
+    "stock_qty": 6,
+    "compare_at_price": null,
+    "featured": false,
+    "image_url": "/images/products/vacuum-cleaner.webp",
+    "description": "A compact cylinder vacuum with a telescoping handle, crevice nozzle and washable filter.",
+    "specifications": {
+      "Capacity": "3 L",
+      "Feature": "HEPA filter",
+      "Warranty": "2 years"
+    },
+    "badge": null,
+    "variants": []
+  }
+]

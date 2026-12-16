@@ -1,14 +1,21 @@
 from decimal import Decimal
+from typing import Any, Literal
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class ProductOut(BaseModel):
+class RatingSummary(BaseModel):
+    rating_count: int = 0
+    rating_average: float | None = None
+
+
+class ProductOut(RatingSummary):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
     sku: str
     slug: str
     name: str
+    brand: str | None = None
     category: str
     description: str
     price: Decimal
@@ -17,6 +24,37 @@ class ProductOut(BaseModel):
     image_url: str
     badge: str | None
     featured: bool
+    has_variants: bool = False
+
+
+class ProductMediaOut(BaseModel):
+    type: Literal["image", "video"]
+    url: str
+    alt: str = ""
+    sort_order: int = 0
+
+
+class ProductVariantOut(RatingSummary):
+    id: UUID
+    sku: str
+    title: str
+    color_name: str | None = None
+    color_hex: str | None = None
+    price: Decimal
+    compare_at_price: Decimal | None = None
+    stock_qty: int
+    description: str = ""
+    attributes: dict[str, Any] = Field(default_factory=dict)
+    media: list[ProductMediaOut] = Field(default_factory=list)
+    image_url: str = ""
+    position: int = 0
+    is_default: bool = False
+
+
+class ProductDetailOut(ProductOut):
+    brand: str | None = None
+    images: list[ProductMediaOut] = Field(default_factory=list)
+    variants: list[ProductVariantOut] = Field(default_factory=list)
 
 
 class ProductPage(BaseModel):
@@ -28,6 +66,7 @@ class ProductPage(BaseModel):
 
 class OrderLineIn(BaseModel):
     product_id: UUID
+    variant_id: UUID | None = None
     quantity: int = Field(ge=1, le=20)
 
 

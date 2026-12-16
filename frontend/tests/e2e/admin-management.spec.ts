@@ -41,12 +41,12 @@ test.describe('NOVA HOME admin catalog and commerce management', () => {
     await page.getByLabel('Product name').fill('Admin Test Blender')
     await page.getByLabel('SKU').fill('NH-E2E-BL-01')
     await page.getByLabel('URL slug').fill('admin-test-blender')
-    await page.getByLabel('Price (EGP)').fill('1499')
+    await page.getByLabel('Base price (EGP)').fill('1499')
     await page.getByLabel('Stock quantity').fill('8')
     await page.locator('input[type="file"]').setInputFiles({
       name: 'blender.webp', mimeType: 'image/webp', buffer: Buffer.from('RIFF0000WEBPtest-image'),
     })
-    await expect(page.locator('.admin-image-preview img')).toHaveAttribute('src', '/media/admin-test-product.webp')
+    await expect(page.locator('.admin-media-preview img')).toHaveAttribute('src', '/media/admin-test-product.webp')
     await page.getByRole('button', { name: 'Create product' }).click()
     await expect.poll(() => savedProducts.length).toBe(1)
     expect(savedProducts[0]?.image_url).toBe('/media/admin-test-product.webp')

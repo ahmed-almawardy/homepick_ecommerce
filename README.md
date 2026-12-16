@@ -1,6 +1,75 @@
-# NOVA HOME — full-stack appliance storefront
+# Nova Home Atelier v6
 
-A fresh, red-and-white Egyptian appliance-shopping storefront inspired by the broad shopping patterns of the Fresh Egypt website. This is a separate brand and implementation: it does not use Fresh trademarks, copied website text, or Fresh-owned product photographs. The first pass uses custom CSS/SVG appliance artwork and sample product records that you can replace with licensed product photography and real catalog data.
+A bilingual home appliance store built with Nuxt 4, Bun, Three.js and FastAPI. This release adds two product recommendation rows and a browsing history page. The original Flutter projects are included unchanged.
+
+## Product recommendations
+
+Below the product description, use the arrows, keyboard or a horizontal swipe to move through each row independently. Each row shows up to 14 active products and excludes the open product.
+
+- **Related to items you've viewed** gives priority to categories from up to 12 recently opened products, then the current category. For a first visit, the open product guides suggestions. **See more** opens the browser's history at `/en/history` or `/ar/history`, with individual removal and a confirmation before clearing the list.
+- **Customers who viewed this item also viewed** counts distinct browser keys that opened both products in the last 90 days. It takes at least two keys per pair to qualify. Repeated views from a single browser count once. When no pair qualifies, the store labels the row as similar picks. The offline demo and private preview use labeled examples.
+
+The frontend posts recent IDs to `/api/v1/products/{slug}/recommendations` and resolves history through `/api/v1/products/history`. These requests use JSON bodies and private, non-cacheable responses. The endpoints read catalog and analytics records without saving a new history list or exposing visitor identifiers. Clearing local history does not delete existing store analytics events.
+
+## Seen before
+
+Open a product and go back to the catalog. Its photo now has a small “Seen before” label at the upper left. The same label appears on the home page, in saved items and when reopening the product. Hovering, scrolling or saving alone does not count as a view. All variants share one entry.
+
+The browser stores the 200 most recently opened product IDs in local storage. Tabs, languages and accounts in the same browser profile share this history. Clearing site data removes it. No account is required. If storage is unavailable, history lasts for the current app session.
+
+For v4 or v5 development stores, update both the backend and frontend in your existing project directory. Keep your .env, uploads and volumes, then run `./start-local.sh`. This update requires no new dependencies, migration or seed.
+
+## Product photos and options
+
+On desktop, hover over the main product photo to inspect details in a second panel. Click the photo for a full view. On a phone, tap the image, then tap again to zoom and swipe to pan. Use Escape or the close button to exit.
+
+Hover over a photo tile or focus it with Tab to preview that variant. Move away to restore the selected photo. Click, tap or press Enter to select a variant and update the purchase details. The checked tile is the one used by the cart. The stock label reflects the catalog. A sold-out variant can be previewed.
+
+## Reviews and sharing
+
+Select the stars beneath a product name to read all comments. Filter by the selected variant to see just its reviews. Every visitor can read reviews. A signed-in buyer can submit one 1–5 star rating with a comment for each purchased variant, or one for an item sold without variants. Each review contributes once to the product score. The API verifies a paid order line for the exact item.
+
+Use the share icon on any option to copy its link or open the device share sheet when available. The link opens that option in the current language. The share icon next to the overall rating links to the product without a variant. The static preview uses labeled sample reviews and disables submissions. See [review rules and endpoints](docs/REVIEWS.md).
+
+## Upgrading from v3 or earlier
+
+Back up your database and keep the existing development project directory, environment file, volumes and uploaded media. Update both the frontend and backend, then run `./start-local.sh` without seeding. The API startup runs `alembic upgrade head` to create the reviews table in migration `0004_verified_reviews`. When deploying separately, run the migration against the store database before starting the new API.
+
+## Start here
+
+From the extracted project directory, use Docker Compose v2 with support for `up --wait`, Bash and a free local port 3000.
+
+```bash
+./start-local.sh --seed
+```
+
+Open [English](http://localhost:3000/en) or [Arabic](http://localhost:3000/ar). Select **View in 3D** on the first campaign or a supported product page. For a quick tour, open [Forma](http://localhost:3000/en/products/nova-forma-espresso-machine), rotate the product and switch between Burnt orange, Sage green and Vanilla cream. The finish, stock and price follow the selected variant. Single-option products hide the variant selector.
+
+Select **Compare** on a product card or product page, then add another from [Compare products](http://localhost:3000/en/compare). Try Forma, Pico and Linea Pro together. Each column has its own variant selector. Use **Differences only** to hide matching table rows. The browser remembers your comparison on this device across both languages.
+
+The development dataset contains 33 appliances across seven categories, 59 active variants and four campaigns. To expand an existing development installation, keep its Compose project name and database volume, back up the database, update the source files, then run the command above. It inserts missing demo SKUs and keeps existing stock and prices. It also repairs legacy placeholder images and can add the original two variants on an untouched starter cooker. Avoid seeding a live commercial database.
+
+Use `./start-local.sh` without the seed option for an existing catalog. Keep your original project folder and .env, database volumes and uploaded media when upgrading. The script preserves an existing .env and uses the original Compose project names. Only use a development .env with this script. Stop the stack with `make down`. Check logs with `make logs`.
+
+For the private dashboard, register a customer locally, replace the example address with that account's email and run the following command. Then sign in at [Admin](http://localhost:3000/admin/login).
+
+```bash
+docker compose -f docker-compose.dev.yml exec api python -m app.admin_cli promote your-email@example.com
+```
+
+### Frontend only
+
+Use Bun 1.4.5. For the test and type-check tools also install Node 22.12+ or 24. The production server runs on Bun.
+
+```bash
+cd frontend
+bun install --frozen-lockfile
+bun run demo
+```
+
+The demo enables sample data when FastAPI is unavailable. It uses port 3000. Use `bun run dev` for local development, or `bun run dev:lan` to listen on the network. When local Unix sockets are blocked, the development launcher builds and serves a snapshot and requires a restart after edits. With a standalone API, set `API_INTERNAL_URL` before building and `NUXT_API_INTERNAL_BASE` before running if the server is outside localhost port 8000. Use `bun run build` followed by `bun run start` for production. Leave `NUXT_PUBLIC_DEMO_CATALOG` unset in production.
+
+See [implementation and validation](docs/STUDIO.md) for the model registry, Cython build, benchmarks and test scope.
 
 ## Storefront navigation, offers and translations
 
@@ -141,8 +210,9 @@ The remote deployment directory must already contain the repository clone and it
 ```bash
 cd backend
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt ruff
-pytest -q
+pip install -r requirements.txt -r requirements-build.txt ruff
+python setup.py build_ext --inplace
+python -m pytest -q
 ruff check app tests
 python -m compileall -q app alembic tests
 ```
@@ -151,12 +221,12 @@ Frontend checks:
 
 ```bash
 cd frontend
-npm install
-npm run test:unit
-npm run typecheck
-npm run build
-npx playwright install chromium
-npm run test:e2e
+bun install --frozen-lockfile
+bun run test:unit
+bun run typecheck
+bun run build
+bunx playwright install chromium
+bun run test:e2e
 ```
 
 ## Important implementation notes
@@ -174,11 +244,11 @@ The repository separates the test layers so a green unit-test run is not mistake
 
 - **Backend unit tests:** `cd backend && python -m pytest tests/unit -q`
 - **Backend API integration tests:** `cd backend && python -m pytest tests/integration -q`
-- **Frontend unit tests:** `cd frontend && npm install && npm run test:unit`
-- **Browser UI and end-to-end tests:** `cd frontend && npx playwright install chromium && npm run test:e2e`
-- **Frontend production checks:** `cd frontend && npm run typecheck && npm run build`
+- **Frontend unit tests:** `cd frontend && bun install --frozen-lockfile && bun run test:unit`
+- **Browser UI and end-to-end tests:** `cd frontend && bunx playwright install chromium && bun run test:e2e`
+- **Frontend production checks:** `cd frontend && bun run typecheck && bun run build`
 
-The real-PostgreSQL integration tests use `TEST_DATABASE_URL`. **It must point to a dedicated database whose name ends in `_test`**: the fixture deliberately truncates test tables and refuses database names that do not end in `_test`. Never point it at development or production data. GitHub Actions provisions PostgreSQL 17 with a dedicated `nova_home_test` database, runs `alembic upgrade head`, and then tests registration and checkout persistence. Without `TEST_DATABASE_URL`, those tests are skipped intentionally rather than pretending a fake session is a database integration test. Kashier network calls are mocked during tests; no live payment is initiated. Playwright tests run against the Nuxt development server with the sample catalog fallback, so they do not require provider credentials.
+The real-PostgreSQL integration tests use `TEST_DATABASE_URL`. **It must point to a dedicated database whose name ends in `_test`**: the fixture deliberately truncates test tables and refuses database names that do not end in `_test`. Never point it at development or production data. GitHub Actions provisions PostgreSQL 17 with a dedicated `nova_home_test` database, runs `alembic upgrade head`, and then tests registration and checkout persistence. Without `TEST_DATABASE_URL`, those tests are skipped intentionally rather than pretending a fake session is a database integration test. Kashier network calls are mocked during tests; no live payment is initiated. Playwright tests run against the built Bun server with the sample catalog fallback, so they do not require provider credentials.
 
 ### Rebuilding after backend dependency changes
 
@@ -240,3 +310,13 @@ Product and offer images can use local storefront paths such as `/images/product
 ## Flutter mobile applications
 
 The `mobile/` workspace contains separate NOVA HOME customer and administrator Flutter apps. Each targets Android and iOS. See [`mobile/README.md`](mobile/README.md) for native runner generation, API configuration, testing, CI, and release-build instructions.
+
+## Product galleries and selectable variants
+
+Product details support shared product photo galleries plus option-specific variant photos/videos, SKU, colour, price, stock, description and specifications. Variant selection updates the product gallery and purchase panel, and checkout posts the selected `variant_id` so the API validates price and inventory server-side. Administrator management is available in **Admin → Products**. See [`docs/PRODUCT_VARIANTS_AND_MEDIA.md`](docs/PRODUCT_VARIANTS_AND_MEDIA.md) for the media JSON format, API endpoints, upload limits, migration and tests.
+
+## Recent storefront interaction update
+
+Product cards now animate successful cart additions and switch to inline quantity controls with increase, decrease and remove actions. Products with options show independent cart controls for every selected variant. The header cart icon/count also animates when cart quantities change. Mega-menu groups include locally bundled WebP category photography and localized descriptions in English and Arabic.
+
+See [`docs/CART_QUANTITY_AND_MEGA_MENU.md`](docs/CART_QUANTITY_AND_MEGA_MENU.md) for behavior, asset replacement and test details.

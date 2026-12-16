@@ -22,10 +22,10 @@ test-backend:
 	cd backend && python -m pytest -q
 
 test-frontend:
-	cd frontend && npm run test:unit
+	cd frontend && bun run test:unit
 
 test-e2e:
-	cd frontend && npm run test:e2e
+	cd frontend && bun run test:e2e
 
 prod:
 	docker compose -f docker-compose.prod.yml up -d --build

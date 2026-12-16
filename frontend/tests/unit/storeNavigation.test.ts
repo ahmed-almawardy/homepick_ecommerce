@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { storeNavigation } from '../../app/composables/storeNavigation'
 import { readMessage } from '../../app/composables/localeCore'
 import en from '../../app/locales/en.json'
@@ -39,6 +41,9 @@ describe('store category navigation', () => {
         expect(readMessage(locale, `nav.${category.key}`)).toBeTruthy()
         for (const group of category.groups) {
           expect(readMessage(locale, group.title)).toBeTruthy()
+          expect(readMessage(locale, group.description)).toBeTruthy()
+          expect(group.image).toMatch(/^\/images\/menu\/.+\.webp$/)
+          expect(existsSync(resolve(process.cwd(), 'public', group.image.replace(/^\//, '')))).toBe(true)
           expect(group.items.length).toBeGreaterThan(0)
           for (const item of group.items) expect(readMessage(locale, item.key)).toBeTruthy()
         }

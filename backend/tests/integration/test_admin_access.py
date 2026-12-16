@@ -31,11 +31,12 @@ async def test_customer_cannot_access_admin_analytics():
 
 
 @pytest.mark.asyncio
-async def test_admin_router_requires_authenticated_user():
+async def test_admin_router_requires_authenticated_user(monkeypatch):
     pytest.importorskip("redis")
     pytest.importorskip("authlib")
     from app.main import app
 
+    monkeypatch.setattr(app.state, "redis", object(), raising=False)
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.get("/api/v1/admin/products")

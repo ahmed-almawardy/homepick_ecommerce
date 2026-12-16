@@ -32,7 +32,7 @@ export function availableLocales() {
 export function useLocale() {
   const route = useRoute()
   const locales = availableLocales()
-  const fallbackLocale = locales.includes('en') ? 'en' : locales[0]
+  const fallbackLocale = locales.includes('en') ? 'en' : locales[0] || 'en'
   const locale = computed(() => resolveLocaleFromPath(route.path, locales, fallbackLocale))
   const direction = computed(() => resolveTextDirection(messages[locale.value]?.direction))
   const isRtl = computed(() => direction.value === 'rtl')

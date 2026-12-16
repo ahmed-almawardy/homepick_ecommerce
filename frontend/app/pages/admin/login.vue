@@ -28,7 +28,7 @@ async function submit() {
 <template>
   <div class="admin-login-page">
     <div class="admin-login-card">
-      <NuxtLink to="/en" class="admin-brand"><span class="admin-brand-mark">N</span><span><b>NOVA HOME</b><small>STORE MANAGEMENT</small></span></NuxtLink>
+      <NuxtLink to="/en" class="admin-brand"><NovaMark/></NuxtLink>
       <span class="admin-login-eyebrow">SECURE ADMINISTRATION</span>
       <h1>Welcome back.</h1>
       <p>Sign in with your administrator account to manage the NOVA HOME store.</p>

@@ -7,7 +7,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import get_settings
 from app.db.session import AsyncSessionLocal
-from app.models import Order, PaymentTransaction, Product
+from app.models import Order, PaymentTransaction, Product, ProductVariant
 from app.services.notifications.whatsapp import upload_pdf_and_send_receipt
 from app.services.payments.kashier import verify_webhook_signature
 from app.services.receipts import generate_receipt
@@ -79,17 +79,38 @@ async def kashier_webhook(request: Request, background: BackgroundTasks, x_kashi
             payment.status = "failed"
 
         if status_value == "SUCCESS" and order.payment_status != "paid":
-            # Lock product rows and commit inventory only after the payment is provider-confirmed.
-            stock_ok = True
+            # Reserve/decrement the exact selected variant only after provider-confirmed payment.
+            # Parent stock_qty remains the aggregate stock used by catalog/list endpoints.
+            product_demand: dict = {}
+            variant_demand: dict = {}
             for item in order.items:
-                product = await db.scalar(select(Product).where(Product.id == item.product_id).with_for_update())
-                if not product or product.stock_qty < item.quantity:
-                    stock_ok = False
-                    break
+                product_demand[item.product_id] = product_demand.get(item.product_id, 0) + item.quantity
+                if item.variant_id:
+                    variant_demand[item.variant_id] = variant_demand.get(item.variant_id, 0) + item.quantity
+            locked_products = (await db.scalars(
+                select(Product).where(Product.id.in_(list(product_demand))).order_by(Product.id).with_for_update()
+            )).all()
+            locked_variants = []
+            if variant_demand:
+                locked_variants = (await db.scalars(
+                    select(ProductVariant).where(ProductVariant.id.in_(list(variant_demand)))
+                    .order_by(ProductVariant.id).with_for_update()
+                )).all()
+            products_by_id = {product.id: product for product in locked_products}
+            variants_by_id = {variant.id: variant for variant in locked_variants}
+            stock_ok = all(
+                product_id in products_by_id and products_by_id[product_id].stock_qty >= quantity
+                for product_id, quantity in product_demand.items()
+            ) and all(
+                variant_id in variants_by_id and variants_by_id[variant_id].is_active
+                and variants_by_id[variant_id].stock_qty >= quantity
+                for variant_id, quantity in variant_demand.items()
+            )
             if stock_ok:
-                for item in order.items:
-                    product = await db.get(Product, item.product_id)
-                    product.stock_qty -= item.quantity
+                for variant_id, quantity in variant_demand.items():
+                    variants_by_id[variant_id].stock_qty -= quantity
+                for product_id, quantity in product_demand.items():
+                    products_by_id[product_id].stock_qty -= quantity
                 order.payment_status = "paid"
                 order.status = "processing"
                 order.payment_reference = str(transaction_id) if transaction_id else None

@@ -8,7 +8,7 @@ export function resolveLocaleFromPath(path: string, supportedLocales: string[], 
 
 export function localePath(path: string, targetLocale: string, supportedLocales: string[]) {
   const segments = path.split('/').filter(Boolean)
-  if (segments.length && supportedLocales.includes(segments[0])) segments.shift()
+  if (segments.length && supportedLocales.includes(segments[0]!)) segments.shift()
   const rest = segments.join('/')
   return `/${targetLocale}${rest ? `/${rest}` : ''}`
 }

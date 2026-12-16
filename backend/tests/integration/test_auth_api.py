@@ -30,6 +30,7 @@ class MemoryAuthDB:
         for value in self.pending:
             if isinstance(value, User) and value not in self.users:
                 self.users.append(value)
+                value.role = value.role or "customer"
                 value.id = value.id or uuid4()
                 value.is_active = True
                 value.email_verified = bool(value.email_verified)

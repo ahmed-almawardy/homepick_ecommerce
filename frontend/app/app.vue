@@ -1,5 +1,15 @@
 <script setup lang="ts">
 const route = useRoute()
+const viewed = useViewedProducts()
+onMounted(() => {
+  viewed.restore()
+  window.addEventListener('storage', viewed.sync)
+  window.addEventListener('pageshow', viewed.restore)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('storage', viewed.sync)
+  window.removeEventListener('pageshow', viewed.restore)
+})
 const isAdminRoute = computed(() => route.path === '/admin' || route.path.startsWith('/admin/'))
 const { locale, isRtl } = useLocale()
 useHead(() => ({
@@ -16,6 +26,5 @@ useHead(() => ({
     <StoreHeader />
     <main><NuxtPage /></main>
     <StoreFooter />
-    <a class="whatsapp-fab" href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp support"><span>✆</span></a>
   </div>
 </template>
