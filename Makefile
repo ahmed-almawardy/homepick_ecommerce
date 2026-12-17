@@ -1,4 +1,4 @@
-.PHONY: dev local local-seed down logs migrate seed test test-backend test-frontend test-e2e lint prod prod-down prod-logs staging staging-down staging-logs nginx-update cert-issue cert-renew cert-renew-dry-run
+.PHONY: dev local local-seed down logs migrate seed test test-backend test-frontend test-e2e lint prod prod-down prod-logs staging staging-down staging-logs host-check nginx-update cert-issue cert-renew cert-renew-dry-run
 
 # Root-only targets use sudo unless make itself runs as root.
 SUDO ?= $(if $(filter 0,$(shell id -u)),,sudo)
@@ -60,11 +60,16 @@ staging-down:
 staging-logs:
 	$(STAGING_COMPOSE) logs -f --tail=100
 
+# Read-only check of the server: other Nginx sites, Homepick's ports, the host's own certbot, DNS.
+host-check:
+	$(SUDO) ./scripts/host-check.sh
+
 # Host Nginx: install nginx-config/ecommerce (+ snippets) into /etc/nginx and reload.
 nginx-update:
 	$(SUDO) ./scripts/nginx-update.sh
 
-# Certificates: certbot runs in Docker and writes to the host's /etc/letsencrypt.
+# Certificates: certbot runs in Docker and writes to the host's /etc/letsencrypt-homepick
+# (Homepick's own folder; /etc/letsencrypt and the host's certbot are left alone).
 # Domains come from the "# @https <stack>" block in nginx-config/ecommerce.
 # make cert-issue [STACK=staging] [EMAIL=ops@example.com] [STAGING=1] [FORCE=1]
 # STACK picks the environment (prod|staging); STAGING=1 uses Let's Encrypt's test CA.

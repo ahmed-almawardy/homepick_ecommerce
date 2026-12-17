@@ -12,6 +12,10 @@
 # (default portal.homepickeg.com) and .env.staging; upstream ports from
 # API_HOST_PORT / FRONTEND_HOST_PORT. Staging is served only if .env.staging exists.
 #
+# It never changes other sites: it only writes the ecommerce site file and the
+# ecommerce-*.conf snippets, and it stops if a Homepick hostname is already used by another
+# site or a Homepick port is held by something that isn't Homepick.
+#
 # HTTPS blocks ("# @https <stack>" ... "# @end") whose certificate doesn't exist yet
 # are left out, so Nginx can start before scripts/certbot-issue.sh has run. Every
 # install is tested with `nginx -t`; if the test fails, the previous files are put back.
@@ -56,7 +60,7 @@ load_site_env
 # Fill in the env values, then drop: the staging block when .env.staging is absent,
 # HTTPS blocks whose certificate is missing (unless KEEP_ALL), and IPv6 listeners if asked.
 render() {  # render STRIP_IPV6(true|false) [KEEP_ALL(true|false)]
-  render_site_template "$SRC_SITE" | awk -v strip_v6="$1" -v keep_all="${2:-false}" -v have_staging="$HAVE_STAGING" '
+  render_site_template "$SRC_SITE" | adapt_http2 | awk -v strip_v6="$1" -v keep_all="${2:-false}" -v have_staging="$HAVE_STAGING" '
     /^[[:space:]]*#[[:space:]]*@https[[:space:]]/ { inb = 1; label = $3; cert = ""; buf = $0 ORS; next }
     inb && /^[[:space:]]*#[[:space:]]*@end/ {
       buf = buf $0 ORS
@@ -106,6 +110,25 @@ else
 fi
 dest_snippets=$NGINX_DIR/snippets
 
+# ------------------------------------------------------------------ don't collide with other sites
+read -r -a our_names <<<"$ALL_SERVER_NAMES"
+conflicts="$(server_name_conflicts "$dest_site ${dest_link:-}" "${our_names[@]}" || true)"
+if [[ -n "$conflicts" ]]; then
+  fail "these hostnames are already used by another Nginx site, so Homepick would not get their traffic:
+  ${conflicts//$'\n'/$'\n'  }
+Use a different NGINX_SERVER_NAME in .env / .env.staging, or remove them from that site first."
+fi
+ports_to_check=("$PROD_API_PORT:production API" "$PROD_FRONTEND_PORT:production storefront")
+if $HAVE_STAGING; then ports_to_check+=("$STAGING_API_PORT:staging API" "$STAGING_FRONTEND_PORT:staging storefront"); fi
+for entry in "${ports_to_check[@]}"; do
+  port="${entry%%:*}"; owner="$(port_listener "$port")"
+  if [[ "$owner" == other:* ]]; then
+    fail "port $port (${entry#*:}) is used by ${owner#other:}, not Homepick. Nginx would send Homepick visitors there.
+Pick a free port for API_HOST_PORT / FRONTEND_HOST_PORT in the env file, then run make prod / make staging."
+  fi
+done
+
+
 # Back up everything we are about to replace.
 backup="$BACKUP_ROOT/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$backup/snippets"
@@ -127,8 +150,8 @@ install_files() {  # install_files STRIP_IPV6
   local tmp
   tmp="$(mktemp)"
   render "$1" > "$tmp"
-  mkdir -p "$dest_snippets" /var/www/certbot/.well-known/acme-challenge
-  chmod 0755 /var/www/certbot /var/www/certbot/.well-known /var/www/certbot/.well-known/acme-challenge
+  mkdir -p "$dest_snippets" "$HOMEPICK_ACME_DIR/.well-known/acme-challenge"
+  chmod 0755 "$HOMEPICK_ACME_DIR" "$HOMEPICK_ACME_DIR/.well-known" "$HOMEPICK_ACME_DIR/.well-known/acme-challenge"
   install -m 0644 "$SRC_SNIPPETS"/*.conf "$dest_snippets/"
   install -m 0644 "$tmp" "$dest_site"
   rm -f "$tmp"

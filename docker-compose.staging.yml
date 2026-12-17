@@ -46,7 +46,7 @@ services:
       COOKIE_SECURE: "true"
     # FastAPI in workers mode: Uvicorn starts API_WORKERS processes (no --reload).
     command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers ${API_WORKERS:-2} --proxy-headers --forwarded-allow-ips=*"
-    ports: ["127.0.0.1:${API_HOST_PORT:-8200}:8000"]
+    ports: ["127.0.0.1:${API_HOST_PORT:-8400}:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
@@ -72,7 +72,7 @@ services:
       NUXT_PUBLIC_BRAND_NAME: Homepick
     # Bun serves the compiled Nuxt output (same as `bun run start`); no dev server or hot reload.
     command: ["bun", ".output/server/index.mjs"]
-    ports: ["127.0.0.1:${FRONTEND_HOST_PORT:-3200}:3000"]
+    ports: ["127.0.0.1:${FRONTEND_HOST_PORT:-3400}:3000"]
     healthcheck:
       test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/en').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 10s
@@ -82,14 +82,16 @@ services:
       api: { condition: service_healthy }
     networks: [edge]
   # One-off container used by scripts/certbot-issue.sh --stack staging and certbot-renew.sh.
-  # Writes certificates to the host's /etc/letsencrypt, read by the host's Nginx.
+  # Writes certificates to the host's /etc/letsencrypt-homepick, read by the host's Nginx.
   certbot:
     image: certbot/certbot:latest
     profiles: ["tools"]
     volumes:
-      - /etc/letsencrypt:/etc/letsencrypt
-      - /var/www/certbot:/var/www/certbot
-      - letsencrypt_lib:/var/lib/letsencrypt
+      # Homepick-only folders, so this certbot never touches other certificates on the host
+      # (e.g. /etc/letsencrypt managed by the host's own certbot).
+      - /etc/letsencrypt-homepick:/etc/letsencrypt
+      - /var/lib/letsencrypt-homepick:/var/lib/letsencrypt
+      - /var/www/homepick-acme:/var/www/certbot
 networks:
   edge:
   private:
@@ -99,4 +101,3 @@ volumes:
   redis_staging_data:
   receipts_staging:
   media_staging:
-  letsencrypt_lib:

@@ -7,15 +7,19 @@
 # Domains come from NGINX_SERVER_NAME in the stack's env file (.env, default
 # portal.homepickeg.com; .env.staging, default staging.portal.homepickeg.com), via
 # the "# @https <stack>" block of nginx-config/ecommerce, which also names the certificate.
-# Certbot runs in Docker (the "certbot" service of the stack's Compose file) and writes
-# to the host's /etc/letsencrypt; the challenge files go to the host's /var/www/certbot,
-# which the host's Nginx serves. Nginx keeps serving traffic throughout.
+# Certbot runs in Docker (the "certbot" service of the stack's Compose file) and writes to
+# Homepick's own folders on the host: certificates in /etc/letsencrypt-homepick, challenge
+# files in /var/www/homepick-acme (served by the host's Nginx). It never reads or changes
+# /etc/letsencrypt or other sites' certificates, which the host's own certbot may manage.
+# Nginx keeps serving traffic throughout.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 SITE_SRC=nginx-config/ecommerce
-LE_DIR=/etc/letsencrypt
-WEBROOT=/var/www/certbot
+# shellcheck source=scripts/lib/site-env.sh
+source scripts/lib/site-env.sh
+LE_DIR="$HOMEPICK_LE_DIR"
+WEBROOT="$HOMEPICK_ACME_DIR"
 
 usage() {
   cat <<'EOF'
@@ -78,8 +82,6 @@ if [[ -n "$(docker ps -q --filter publish=80 2>/dev/null || true)" ]]; then
 fi
 
 # ---------------------------------------------------------------- domains (from the env files)
-# shellcheck source=scripts/lib/site-env.sh
-source scripts/lib/site-env.sh
 load_site_env
 if [[ "$stack" == prod ]]; then api_port="$PROD_API_PORT"; else api_port="$STAGING_API_PORT"; fi
 
@@ -100,6 +102,13 @@ if ! curl -fsS --max-time 5 "http://127.0.0.1:$api_port/health" >/dev/null 2>&1;
 fi
 
 log "Stack: $stack — certificate '$cert_name' for: ${domains[*]}"
+log "Certificates folder: $LE_DIR (separate from /etc/letsencrypt)"
+if [[ -e "/etc/letsencrypt/live/$cert_name" ]]; then
+  log "NOTE: /etc/letsencrypt/live/$cert_name exists from an earlier setup. It is no longer used and is left"
+  log "      untouched; remove it with the host's certbot if you like: sudo certbot delete --cert-name $cert_name"
+fi
+install -d -m 0755 "$LE_DIR"
+install -d -m 0700 "$HOMEPICK_LE_WORK_DIR"
 
 # ---------------------------------------------------------------- make sure port 80 serves challenges
 ./scripts/nginx-update.sh

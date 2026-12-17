@@ -8,14 +8,17 @@
 #
 #   placeholder                  env file      variable             default
 #   {{PROD_SERVER_NAME}}         .env          NGINX_SERVER_NAME    portal.homepickeg.com
-#   {{PROD_API_PORT}}            .env          API_HOST_PORT        8000
-#   {{PROD_FRONTEND_PORT}}       .env          FRONTEND_HOST_PORT   3000
+#   {{PROD_API_PORT}}            .env          API_HOST_PORT        8300
+#   {{PROD_FRONTEND_PORT}}       .env          FRONTEND_HOST_PORT   3300
 #   {{STAGING_SERVER_NAME}}      .env.staging  NGINX_SERVER_NAME    staging.portal.homepickeg.com
-#   {{STAGING_API_PORT}}         .env.staging  API_HOST_PORT        8200
-#   {{STAGING_FRONTEND_PORT}}    .env.staging  FRONTEND_HOST_PORT   3200
+#   {{STAGING_API_PORT}}         .env.staging  API_HOST_PORT        8400
+#   {{STAGING_FRONTEND_PORT}}    .env.staging  FRONTEND_HOST_PORT   3400
 #   {{ALL_SERVER_NAMES}}         production names, plus staging names when .env.staging exists
 #
 # Staging is only served when .env.staging exists on the server.
+#
+# Certificates live in /etc/letsencrypt-homepick (Homepick's own certbot folder), separate from
+# any /etc/letsencrypt the host's own certbot manages for other sites.
 #
 # Each HTTPS server sits between "# @https <stack>" and "# @end" markers.
 # nginx-update.sh leaves a block out until its certificate exists, so Nginx can
@@ -48,8 +51,8 @@ server {
     listen [::]:443 ssl http2;
     server_name {{PROD_SERVER_NAME}};
 
-    ssl_certificate     /etc/letsencrypt/live/homepick/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/homepick/privkey.pem;
+    ssl_certificate     /etc/letsencrypt-homepick/live/homepick/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt-homepick/live/homepick/privkey.pem;
     include snippets/ecommerce-ssl.conf;
 
     # Supports 10 MiB image uploads and 50 MiB MP4/WebM uploads.
@@ -79,8 +82,8 @@ server {
     listen [::]:443 ssl http2;
     server_name {{STAGING_SERVER_NAME}};
 
-    ssl_certificate     /etc/letsencrypt/live/homepick-staging/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/homepick-staging/privkey.pem;
+    ssl_certificate     /etc/letsencrypt-homepick/live/homepick-staging/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt-homepick/live/homepick-staging/privkey.pem;
     include snippets/ecommerce-ssl.conf;
 
     # Keep staging out of search engines.

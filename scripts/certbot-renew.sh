@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Renew the Let's Encrypt certificates with the dockerized certbot and reload the
-# host's Nginx when any certificate changed. Certificates live on the host in
-# /etc/letsencrypt (bind-mounted into the container). `certbot renew` handles every
-# certificate there, so one cron entry covers prod and staging.
+# Renew Homepick's Let's Encrypt certificates with the dockerized certbot and reload the
+# host's Nginx when one changed. The container only sees Homepick's own folder on the host,
+# /etc/letsencrypt-homepick, so it renews Homepick's certificates (prod and staging) and never
+# touches /etc/letsencrypt or certificates the host's own certbot manages for other sites.
 #
 #   sudo scripts/certbot-renew.sh            # renew if within 30 days of expiry
 #   sudo scripts/certbot-renew.sh --dry-run  # test renewal against the Let's Encrypt test CA, changes nothing
@@ -58,7 +58,9 @@ esac
 [[ -f "$ENV_FILE" ]] || fail "$ENV_FILE not found in $(pwd)"
 compose=(docker compose --env-file "$ENV_FILE" -f "docker-compose.$stack.yml")
 
-LETSENCRYPT_DIR=/etc/letsencrypt
+# shellcheck source=scripts/lib/site-env.sh
+source scripts/lib/site-env.sh
+LETSENCRYPT_DIR="$HOMEPICK_LE_DIR"
 
 # Prevent overlapping runs (e.g. a manual run during the cron run).
 if command -v flock >/dev/null 2>&1; then
