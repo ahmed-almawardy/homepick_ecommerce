@@ -67,7 +67,7 @@ def test_detail_response_schema_carries_gallery_and_variants():
     variant_id = uuid4()
     data = {
         "id": product_id, "sku": "NH-CK-5B", "slug": "nova-cooker", "name": "Gas Cooker",
-        "brand": "NOVA HOME", "category": "Cookers", "description": "Five burners",
+        "brand": "Homepick", "category": "Cookers", "description": "Five burners",
         "price": "13999", "compare_at_price": None, "stock_qty": 9,
         "image_url": "/media/cooker.webp", "badge": "New", "featured": True,
         "images": [{"type": "image", "url": "/media/cooker.webp", "alt": "Cooker"}],

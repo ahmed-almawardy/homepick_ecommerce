@@ -31,10 +31,10 @@ async function signOut() {
 </script>
 
 <template>
-  <div v-if="checking" class="admin-loading-screen"><span class="admin-spinner" />Checking administrator session…</div>
+  <div v-if="checking" class="admin-loading-screen"><HomepickLoader label="Checking administrator session…" /></div>
   <div v-else-if="ready" class="admin-layout" dir="ltr">
     <aside class="admin-sidebar">
-      <NuxtLink to="/admin" class="admin-brand"><NovaMark/></NuxtLink>
+      <NuxtLink to="/admin" class="admin-brand"><HomepickMark /></NuxtLink>
       <div class="admin-sidebar-label">WORKSPACE</div>
       <nav class="admin-side-nav" aria-label="Administration">
         <NuxtLink v-for="item in navigation" :key="item.key" :to="item.to" :class="{ active: props.active === item.key }">
@@ -42,7 +42,7 @@ async function signOut() {
         </NuxtLink>
       </nav>
       <div class="admin-sidebar-bottom">
-        <div class="admin-sidebar-promo"><span class="admin-promo-kicker">NOVA HOME</span><b>Better home.<br>Better business.</b><small>Commerce control center</small></div>
+        <div class="admin-sidebar-promo"><span class="admin-promo-kicker">Homepick</span><b>Better home.<br>Better business.</b><small>Commerce control center</small></div>
         <NuxtLink to="/en" class="admin-store-link">↗ <span>View storefront</span></NuxtLink>
         <button class="admin-signout" @click="signOut">⇥ <span>Sign out</span></button>
       </div>
@@ -53,7 +53,7 @@ async function signOut() {
         <div class="admin-topbar-user"><span class="admin-avatar">{{ (auth.user.value?.name || 'A').slice(0, 1).toUpperCase() }}</span><span><b>{{ auth.user.value?.name || 'Administrator' }}</b><small>Administrator</small></span></div>
       </header>
       <main class="admin-content"><slot /></main>
-      <footer class="admin-footer">NOVA HOME · Store administration <span>Private workspace</span></footer>
+      <footer class="admin-footer">Homepick · Store administration <span>Private workspace</span></footer>
     </section>
   </div>
 </template>

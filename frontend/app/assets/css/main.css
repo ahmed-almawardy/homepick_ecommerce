@@ -144,7 +144,7 @@
   .offer-cta,.offer-arrow,.offer-dot{transition:none}
 }
 
-/* NOVA HOME administration — strictly the storefront red, charcoal, white and neutral palette. */
+/* Homepick administration — strictly the storefront red, charcoal, white and neutral palette. */
 .admin-app-root{min-height:100vh;background:#f5f6f7;color:#1f2920;font-family:"Manrope Variable","Noto Sans Arabic Variable",Arial,sans-serif}
 .admin-layout{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr);background:#f5f6f7}
 .admin-sidebar{background:#1f2920;color:#fff;display:flex;flex-direction:column;min-height:100vh;padding:24px 16px 18px;position:sticky;top:0;height:100vh;overflow:auto}

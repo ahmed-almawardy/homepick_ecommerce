@@ -79,7 +79,7 @@ const seedCampaigns = [
     title_ar: 'حياة أفضل تبدأ من هنا',
     subtitle_ar: 'تسوق مجموعتنا المختارة من الأجهزة المنزلية.',
     image_url: '/images/offers/offer-4.webp',
-    badge: 'NOVA PICKS',
+    badge: 'HOMEPICK SELECT',
   },
 ]
 const slides = computed<CarouselSlide[]>(() => {

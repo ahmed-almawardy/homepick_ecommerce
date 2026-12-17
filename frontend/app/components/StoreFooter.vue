@@ -19,11 +19,11 @@ const { t, localePath } = useLocale()
       </div>
     </div>
     <div class="container footer-row">
-      <NuxtLink :to="localePath('/')"><NovaMark /></NuxtLink>
+      <NuxtLink :to="localePath('/')"><HomepickMark /></NuxtLink>
       <NuxtLink :to="localePath('/products')">{{ t('footer.allProducts') }}</NuxtLink>
       <NuxtLink :to="localePath('/account')">{{ t('nav.account') }}</NuxtLink>
       <NuxtLink :to="localePath('/cart')">{{ t('nav.cart') }}</NuxtLink>
-      <small>© {{ new Date().getFullYear() }} Nova Home</small>
+      <small>© {{ new Date().getFullYear() }} Homepick</small>
     </div>
   </footer>
 </template>

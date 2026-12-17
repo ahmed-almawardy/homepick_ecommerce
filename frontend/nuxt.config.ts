@@ -12,12 +12,13 @@ export default defineNuxtConfig({
     '~/assets/css/main.css',
     '~/assets/css/studio.css',
     '~/assets/css/atelier.css',
+    '~/assets/css/brand.css',
   ],
   runtimeConfig: {
     apiInternalBase: process.env.NUXT_API_INTERNAL_BASE || 'http://localhost:8000',
     public: {
       demoCatalog: process.env.NODE_ENV !== 'production',
-      brandName: process.env.NUXT_PUBLIC_BRAND_NAME || 'NOVA HOME',
+      brandName: process.env.NUXT_PUBLIC_BRAND_NAME || 'Homepick',
     },
   },
   routeRules: {
@@ -26,15 +27,19 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      link: [{ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
-      title: 'NOVA HOME | Appliances for everyday living',
+      link: [
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
+      title: 'Homepick | Appliances for everyday living',
       meta: [
         {
           name: 'description',
           content:
-            'Discover thoughtful home appliances, helpful service and convenient shopping at NOVA HOME.',
+            'Discover thoughtful home appliances, helpful service and convenient shopping at Homepick.',
         },
-        { name: 'theme-color', content: '#203927' },
+        { name: 'theme-color', content: '#1c3326' },
       ],
     },
   },

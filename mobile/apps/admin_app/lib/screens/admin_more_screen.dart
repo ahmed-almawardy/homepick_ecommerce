@@ -8,7 +8,7 @@ class AdminMoreScreen extends StatelessWidget {
   const AdminMoreScreen({super.key});
   @override Widget build(BuildContext context) {
     final user = context.watch<AuthController>().user;
-    return ListView(padding: const EdgeInsets.all(16), children: [const NovaEyebrow('STORE OPERATIONS'), Text('Manage your store', style: Theme.of(context).textTheme.headlineSmall), Text('Administration tools for your NOVA HOME business.', style: Theme.of(context).textTheme.bodySmall), const SizedBox(height: 16),
+    return ListView(padding: const EdgeInsets.all(16), children: [const NovaEyebrow('STORE OPERATIONS'), Text('Manage your store', style: Theme.of(context).textTheme.headlineSmall), Text('Administration tools for your Homepick business.', style: Theme.of(context).textTheme.bodySmall), const SizedBox(height: 16),
       _tile(context, Icons.local_offer_outlined, 'Offers & campaigns', 'Publish homepage banners and scheduled promotions', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminOffersScreen()))),
       _tile(context, Icons.people_alt_outlined, 'Customers', 'Search customer accounts and contact details', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminResourceScreen(resource: AdminResource.customers)))),
       _tile(context, Icons.payments_outlined, 'Payments', 'Payment provider, amount, status and reference', () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminResourceScreen(resource: AdminResource.payments)))),

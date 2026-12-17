@@ -32,7 +32,7 @@ async def main():
             variants = values.pop("variants")
             values.pop("kind")
             values.pop("specifications")
-            values.setdefault("brand", "NOVA HOME")
+            values.setdefault("brand", "Homepick")
             values["images"] = [
                 {
                     "type": "image",
@@ -117,7 +117,7 @@ async def main():
                 "title_ar": "حياة أفضل تبدأ من هنا",
                 "subtitle_ar": "تسوق مجموعتنا المختارة من الأجهزة المنزلية.",
                 "image_url": "/images/offers/offer-4.webp",
-                "badge": "NOVA PICKS",
+                "badge": "HOMEPICK SELECT",
                 "sort_order": 4,
             },
         ]

@@ -64,7 +64,7 @@ const title = computed(() =>
         ? t('productsPage.special')
         : t('productsPage.allTitle'),
 )
-useHead(() => ({ title: title.value + ' | Nova Home' }))
+useHead(() => ({ title: title.value + ' | Homepick' }))
 const rooms: Record<string, string> = {
   'Washing Machines': 'washing-machine',
   'Cooling Appliances': 'refrigerator',

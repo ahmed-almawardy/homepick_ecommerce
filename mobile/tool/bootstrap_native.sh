@@ -42,8 +42,8 @@ plist_path = app_dir / 'ios/Runner/Info.plist'
 with plist_path.open('rb') as f: info = plistlib.load(f)
 info['CFBundleDisplayName'] = display_name
 info['CFBundleURLTypes'] = [{'CFBundleTypeRole': 'Editor', 'CFBundleURLName': scheme, 'CFBundleURLSchemes': [scheme]}]
-info['NSLocalNetworkUsageDescription'] = 'NOVA HOME connects to your configured development API on your local network.'
-info['NSPhotoLibraryUsageDescription'] = 'Choose product and offer photos to upload them to the NOVA HOME store.'
+info['NSLocalNetworkUsageDescription'] = 'Homepick connects to your configured development API on your local network.'
+info['NSPhotoLibraryUsageDescription'] = 'Choose product and offer photos to upload them to the Homepick store.'
 info['NSAppTransportSecurity'] = {'NSAllowsLocalNetworking': True}
 with plist_path.open('wb') as f: plistlib.dump(info, f)
 
@@ -61,14 +61,14 @@ PY
 
 case "$TARGET" in
   customer)
-    create_app_platforms customer_app "$MOBILE_ROOT/apps/customer_app" com.novahome.customer customerapp novahome "NOVA HOME"
+    create_app_platforms customer_app "$MOBILE_ROOT/apps/customer_app" com.novahome.customer customerapp novahome "Homepick"
     ;;
   admin)
-    create_app_platforms admin_app "$MOBILE_ROOT/apps/admin_app" com.novahome.admin adminapp novahomeadmin "NOVA HOME Admin"
+    create_app_platforms admin_app "$MOBILE_ROOT/apps/admin_app" com.novahome.admin adminapp novahomeadmin "Homepick Admin"
     ;;
   all)
-    create_app_platforms customer_app "$MOBILE_ROOT/apps/customer_app" com.novahome.customer customerapp novahome "NOVA HOME"
-    create_app_platforms admin_app "$MOBILE_ROOT/apps/admin_app" com.novahome.admin adminapp novahomeadmin "NOVA HOME Admin"
+    create_app_platforms customer_app "$MOBILE_ROOT/apps/customer_app" com.novahome.customer customerapp novahome "Homepick"
+    create_app_platforms admin_app "$MOBILE_ROOT/apps/admin_app" com.novahome.admin adminapp novahomeadmin "Homepick Admin"
     ;;
   *) echo "Usage: $0 [customer|admin|all]" >&2; exit 2 ;;
 esac

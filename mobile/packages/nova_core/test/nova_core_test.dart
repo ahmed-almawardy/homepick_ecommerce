@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nova_core/nova_core.dart';
 
 void main() {
-  group('NOVA HOME shared models', () {
+  group('Homepick shared models', () {
     test('product parsing converts decimal API values', () {
       final product = NovaProduct.fromJson({
         'id': 'p-1', 'sku': 'SKU-1', 'slug': 'test-product', 'name': 'Test product',
@@ -16,7 +16,7 @@ void main() {
     });
 
     test('user model defaults to customer role', () {
-      final user = NovaUser.fromJson({'id': 'u-1', 'name': 'NOVA User'});
+      final user = NovaUser.fromJson({'id': 'u-1', 'name': 'Homepick User'});
       expect(user.role, 'customer');
       expect(user.email, isNull);
     });
@@ -28,7 +28,7 @@ void main() {
     });
   });
 
-  group('NOVA HOME locale', () {
+  group('Homepick locale', () {
     test('switches direction and localized navigation labels', () {
       final locale = NovaLocaleController();
       expect(locale.direction, TextDirection.ltr);
@@ -40,7 +40,7 @@ void main() {
     });
   });
 
-  group('NOVA API client', () {
+  group('Homepick API client', () {
     test('normalizes server origin to the versioned API root', () {
       final api = NovaApiClient(baseUrl: 'https://api.example.test/', storageNamespace: 'test');
       expect(api.baseUrl, 'https://api.example.test/api/v1');

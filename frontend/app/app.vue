@@ -27,4 +27,5 @@ useHead(() => ({
     <main><NuxtPage /></main>
     <StoreFooter />
   </div>
+  <PageLoadingOverlay />
 </template>

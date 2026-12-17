@@ -79,7 +79,7 @@ const mostCartedRows = computed(() => (analytics.value?.most_added_to_cart || []
 function exportReport() {
   if (!analytics.value) return
   const reportRows: Array<Array<string | number>> = [
-    ['NOVA HOME analytics', `${startDate.value} to ${endDate.value}`], [],
+    ['Homepick analytics', `${startDate.value} to ${endDate.value}`], [],
     ['Metric', 'Value'], ['Revenue (EGP)', summary.value.revenue], ['Orders', summary.value.orders],
     ['Paid orders', summary.value.paid_orders], ['Pending payments', summary.value.pending_payments],
     ['New customers', summary.value.new_customers], ['Total customers', summary.value.total_customers],
@@ -114,7 +114,7 @@ function exportReport() {
     </section>
 
     <p v-if="error" class="admin-alert error">{{ error }}</p>
-    <div v-if="loading" class="admin-loading-inline"><span class="admin-spinner" /> Loading store analytics…</div>
+    <HomepickLoader v-if="loading" label="Loading store analytics…" />
     <template v-else>
       <section class="admin-kpi-grid">
         <article class="admin-kpi-card"><span class="admin-kpi-icon"><AdminIcon name="revenue" :size="22" /></span><div><small>Paid revenue</small><strong>{{ money(summary.revenue) }}</strong><em>{{ summary.paid_orders }} paid orders in range</em></div><span class="admin-kpi-trend">EGP</span></article>

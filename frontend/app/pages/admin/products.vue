@@ -26,7 +26,7 @@ const pageCount = computed(() => Math.max(1, Math.ceil(total.value / pageSize)))
 const editingId = ref<string|null>(null)
 const variants = ref<VariantDraft[]>([])
 const originalVariantIds = ref<string[]>([])
-const form = reactive({ sku:'', slug:'', name:'', brand:'NOVA HOME', category:'Small Home Appliances', description:'', price:'', compare_at_price:'', stock_qty:0, image_url:'', images:[] as MediaItem[], badge:'', featured:false, is_active:true })
+const form = reactive({ sku:'', slug:'', name:'', brand:'Homepick', category:'Small Home Appliances', description:'', price:'', compare_at_price:'', stock_qty:0, image_url:'', images:[] as MediaItem[], badge:'', featured:false, is_active:true })
 
 async function load() {
   loading.value = true
@@ -109,7 +109,7 @@ function resetForm() {
   editingId.value = null
   variants.value = []
   originalVariantIds.value = []
-  Object.assign(form, { sku:'', slug:'', name:'', brand:'NOVA HOME', category:'Small Home Appliances', description:'', price:'', compare_at_price:'', stock_qty:0, image_url:'', images:[], badge:'', featured:false, is_active:true })
+  Object.assign(form, { sku:'', slug:'', name:'', brand:'Homepick', category:'Small Home Appliances', description:'', price:'', compare_at_price:'', stock_qty:0, image_url:'', images:[], badge:'', featured:false, is_active:true })
 }
 function editProduct(product: AdminProduct) {
   editingId.value = product.id
@@ -238,7 +238,7 @@ onMounted(load)
     </section>
     <section class="admin-panel admin-list-panel">
       <div class="admin-panel-heading"><div><h2>Product catalog</h2><p>{{ total }} products registered</p></div><div class="admin-search-control"><input v-model="search" type="search" placeholder="Search name, SKU or category" @keyup.enter="searchProducts"><button @click="searchProducts">Search</button></div></div>
-      <div class="admin-table-scroll"><table class="admin-table"><thead><tr><th>Product</th><th>SKU / Category</th><th>Price</th><th>Stock</th><th>Options</th><th>Status</th><th>Actions</th></tr></thead><tbody><tr v-for="product in products" :key="product.id"><td><div class="admin-product-cell"><img :src="product.image_url" :alt="product.name"><b>{{ product.name }}</b></div></td><td><b>{{ product.sku }}</b><small>{{ product.category }}</small></td><td><b>{{ Number(product.price).toLocaleString('en-EG') }} EGP</b><small v-if="product.compare_at_price">Was {{ Number(product.compare_at_price).toLocaleString('en-EG') }}</small></td><td><span :class="product.stock_qty <= 5 ? 'admin-stock-low' : ''">{{ product.stock_qty }}</span></td><td>{{ product.variants?.filter(variant => variant.is_active).length || 0 }}</td><td><span class="admin-status" :class="product.is_active ? 'status-paid' : 'status-failed'">{{ product.is_active ? 'Active' : 'Archived' }}</span></td><td><div class="admin-row-actions"><button @click="editProduct(product)">Edit</button><button v-if="product.is_active" class="danger" @click="archive(product)">Archive</button></div></td></tr><tr v-if="!loading && !products.length"><td colspan="7" class="admin-table-empty">No products found.</td></tr></tbody></table><div v-if="loading" class="admin-loading-inline">Loading products…</div><div class="admin-pagination"><small>Showing {{ total ? (page-1)*pageSize+1 : 0 }}–{{ Math.min(page*pageSize,total) }} of {{ total }} products</small><div><button :disabled="page<=1 || loading" @click="changePage(-1)">Previous</button><span>Page {{ page }} / {{ pageCount }}</span><button :disabled="page>=pageCount || loading" @click="changePage(1)">Next</button></div></div></div>
+      <div class="admin-table-scroll"><table class="admin-table"><thead><tr><th>Product</th><th>SKU / Category</th><th>Price</th><th>Stock</th><th>Options</th><th>Status</th><th>Actions</th></tr></thead><tbody><tr v-for="product in products" :key="product.id"><td><div class="admin-product-cell"><img :src="product.image_url" :alt="product.name"><b>{{ product.name }}</b></div></td><td><b>{{ product.sku }}</b><small>{{ product.category }}</small></td><td><b>{{ Number(product.price).toLocaleString('en-EG') }} EGP</b><small v-if="product.compare_at_price">Was {{ Number(product.compare_at_price).toLocaleString('en-EG') }}</small></td><td><span :class="product.stock_qty <= 5 ? 'admin-stock-low' : ''">{{ product.stock_qty }}</span></td><td>{{ product.variants?.filter(variant => variant.is_active).length || 0 }}</td><td><span class="admin-status" :class="product.is_active ? 'status-paid' : 'status-failed'">{{ product.is_active ? 'Active' : 'Archived' }}</span></td><td><div class="admin-row-actions"><button @click="editProduct(product)">Edit</button><button v-if="product.is_active" class="danger" @click="archive(product)">Archive</button></div></td></tr><tr v-if="!loading && !products.length"><td colspan="7" class="admin-table-empty">No products found.</td></tr></tbody></table><HomepickLoader v-if="loading" label="Loading products…" /><div class="admin-pagination"><small>Showing {{ total ? (page-1)*pageSize+1 : 0 }}–{{ Math.min(page*pageSize,total) }} of {{ total }} products</small><div><button :disabled="page<=1 || loading" @click="changePage(-1)">Previous</button><span>Page {{ page }} / {{ pageCount }}</span><button :disabled="page>=pageCount || loading" @click="changePage(1)">Next</button></div></div></div>
     </section>
   </AdminShell>
 </template>

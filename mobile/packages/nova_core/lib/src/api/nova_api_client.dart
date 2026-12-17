@@ -137,7 +137,7 @@ class NovaApiClient {
       final message = data is Map && data['detail'] != null
           ? '${data['detail']}'
           : e.type == DioExceptionType.connectionTimeout || e.type == DioExceptionType.connectionError
-              ? 'Cannot connect to NOVA HOME. Check your API address and network.'
+              ? 'Cannot connect to Homepick. Check your API address and network.'
               : e.message ?? 'The request could not be completed.';
       throw NovaApiException(message, statusCode: e.response?.statusCode);
     }

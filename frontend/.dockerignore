@@ -1,5 +1,31 @@
+# Build context for the storefront image (docker-compose.*.yml: context ./frontend).
+# Dependencies are installed and the site is built inside the image.
+# Note: unlike .gitignore, a pattern only matches in subfolders when it starts with **/.
+
+# Secrets
+.env
+.env.*
+
+# Dependencies and build output
 node_modules
 .nuxt
 .output
+.nitro
+.cache
+.data
 dist
-.env
+
+# Tests and their reports run on the host (make test-frontend / test-e2e)
+tests/
+coverage
+playwright-report
+test-results
+blob-report
+.vitest
+
+# Misc
+.git
+**/*.log
+**/.DS_Store
+**/*.tsbuildinfo
+**/.eslintcache

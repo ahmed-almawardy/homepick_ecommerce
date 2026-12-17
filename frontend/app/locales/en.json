@@ -104,7 +104,7 @@
     "dishwashers": "Simplify cleanup with modern dishwashers."
   },
   "offers": {
-    "eyebrow": "NOVA HOME SPECIAL OFFERS",
+    "eyebrow": "HOMEPICK SPECIAL OFFERS",
     "slide1Title": "A fresher home starts here",
     "slide1Text": "Discover selected cooling and home essentials for everyday comfort.",
     "slide2Title": "A cooler place to unwind.",
@@ -120,7 +120,7 @@
     "paginationLabel": "Choose an offer"
   },
   "home": {
-    "heroEyebrow": "THE NOVA HOME EDIT",
+    "heroEyebrow": "THE HOMEPICK EDIT",
     "heroTitle": "Brew like",
     "heroTitleAccent": "a barista.",
     "heroDescription": "Home appliances that bring comfort, convenience and a little more joy to every day.",
@@ -148,7 +148,7 @@
     "handpicked": "HANDPICKED FOR YOU",
     "featuredProducts": "Featured products",
     "featuredProductsText": "Useful details, thoughtful design and everyday performance.",
-    "newsletterEyebrow": "THE NOVA NOTE",
+    "newsletterEyebrow": "THE HOMEPICK NOTE",
     "newsletterTitle": "A little inspiration for home.",
     "newsletterText": "Be first to hear about new arrivals and selected offers.",
     "emailPlaceholder": "Enter your email address",
@@ -242,7 +242,7 @@
   "productsPage": {
     "home": "Home",
     "shop": "Shop",
-    "eyebrow": "THE NOVA HOME COLLECTION",
+    "eyebrow": "THE HOMEPICK COLLECTION",
     "intro": "Find dependable home essentials and thoughtful appliances for every room.",
     "browse": "Browse categories",
     "all": "All products",
@@ -259,7 +259,7 @@
   },
   "accountPage": {
     "home": "Home",
-    "eyebrow": "YOUR NOVA HOME",
+    "eyebrow": "YOUR HOMEPICK ACCOUNT",
     "title": "My account",
     "intro": "Your details and a place to keep your shopping organised.",
     "signedIn": "SIGNED IN",
@@ -269,7 +269,7 @@
     "disabled": "Not enabled",
     "connect": "Connect sign-in methods",
     "signOut": "Sign out",
-    "welcome": "Welcome to NOVA HOME",
+    "welcome": "Welcome to Homepick",
     "guestText": "Sign in to view your account, or create an account to make checkout easier.",
     "create": "Create account",
     "signIn": "Sign in",
@@ -318,7 +318,7 @@
     "currentPassword": "Your password",
     "signingIn": "Signing in…",
     "continueWith": "or continue with",
-    "new": "New to NOVA HOME?",
+    "new": "New to Homepick?",
     "unavailable": "Unavailable: {providers}. You can still use email and password."
   },
   "checkoutPage": {
@@ -352,7 +352,7 @@
     "added": "Added to cart"
   },
   "confirmationPage": {
-    "thanks": "THANK YOU FOR SHOPPING WITH NOVA HOME",
+    "thanks": "THANK YOU FOR SHOPPING WITH HOMEPICK",
     "title": "Your payment return was received.",
     "lead": "We are checking the server-confirmed payment status. Your order is only marked paid after Kashier's verified webhook reaches our backend.",
     "reference": "Order reference",

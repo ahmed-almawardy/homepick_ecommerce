@@ -8,7 +8,7 @@ class NovaUser {
   final bool whatsappOptIn;
 
   factory NovaUser.fromJson(Map<String, dynamic> json) => NovaUser(
-    id: '${json['id'] ?? ''}', name: '${json['name'] ?? 'NOVA HOME user'}',
+    id: '${json['id'] ?? ''}', name: '${json['name'] ?? 'Homepick user'}',
     email: json['email'] as String?, phone: json['phone'] as String?,
     role: '${json['role'] ?? 'customer'}', whatsappOptIn: json['whatsapp_opt_in'] == true,
   );

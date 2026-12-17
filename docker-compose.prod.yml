@@ -40,7 +40,8 @@ services:
       DEBUG: "false"
       COOKIE_SECURE: "true"
     command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 3 --proxy-headers --forwarded-allow-ips=*"
-    expose: ["8000"]
+    # Published on loopback only: the host's Nginx proxies to it (scripts/certbot-issue.sh).
+    ports: ["127.0.0.1:${API_HOST_PORT:-8000}:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
@@ -60,19 +61,22 @@ services:
       NODE_ENV: production
       API_INTERNAL_URL: http://api:8000
       NUXT_API_INTERNAL_BASE: http://api:8000
-      NUXT_PUBLIC_BRAND_NAME: NOVA HOME
-    expose: ["3000"]
+      NUXT_PUBLIC_BRAND_NAME: Homepick
+    # Published on loopback only: the host's Nginx proxies to it.
+    ports: ["127.0.0.1:${FRONTEND_HOST_PORT:-3000}:3000"]
     depends_on:
       api: { condition: service_healthy }
     networks: [edge]
-  nginx:
-    image: nginx:1.27-alpine
-    restart: unless-stopped
-    ports: ["80:80"]
+  # One-off container used by scripts/certbot-issue.sh and scripts/certbot-renew.sh.
+  # Certificates and the challenge webroot are bind-mounted from the host, so the
+  # host's Nginx reads them directly. The "tools" profile keeps it out of `up`.
+  certbot:
+    image: certbot/certbot:latest
+    profiles: ["tools"]
     volumes:
-      - ./infra/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-    depends_on: [frontend, api]
-    networks: [edge]
+      - /etc/letsencrypt:/etc/letsencrypt
+      - /var/www/certbot:/var/www/certbot
+      - letsencrypt_lib:/var/lib/letsencrypt
 networks:
   edge:
   private:
@@ -82,3 +86,4 @@ volumes:
   redis_prod_data:
   receipts_prod:
   media_prod:
+  letsencrypt_lib:

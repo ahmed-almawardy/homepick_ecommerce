@@ -63,7 +63,7 @@ class NovaOAuthFlow extends ChangeNotifier {
     } catch (e) {
       error = e.toString();
       notifyListeners();
-      debugPrint('NOVA OAuth exchange failed: $e');
+      debugPrint('Homepick OAuth exchange failed: $e');
     }
   }
 

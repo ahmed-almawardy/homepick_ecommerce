@@ -15,7 +15,7 @@ def generate_receipt(order) -> str:
     target = RECEIPT_DIR / f"{order.order_number}.pdf"
     styles = getSampleStyleSheet()
     doc = SimpleDocTemplate(str(target), pagesize=A4, rightMargin=18*mm, leftMargin=18*mm, topMargin=18*mm)
-    story = [Paragraph("NOVA HOME", styles["Title"]), Paragraph("Order receipt", styles["Heading2"]), Spacer(1, 8*mm)]
+    story = [Paragraph("Homepick", styles["Title"]), Paragraph("Order receipt", styles["Heading2"]), Spacer(1, 8*mm)]
     story += [Paragraph(f"Order: {order.order_number}", styles["Normal"]),
               Paragraph(f"Customer: {order.shipping_name}", styles["Normal"]),
               Paragraph(f"Delivery: {order.shipping_address}, {order.shipping_city}", styles["Normal"]), Spacer(1, 8*mm)]
@@ -34,6 +34,6 @@ def generate_receipt(order) -> str:
     ]))
     story.append(table)
     story.append(Spacer(1, 10*mm))
-    story.append(Paragraph("Thank you for shopping with NOVA HOME.", styles["Normal"]))
+    story.append(Paragraph("Thank you for shopping with Homepick.", styles["Normal"]))
     doc.build(story)
     return str(target)

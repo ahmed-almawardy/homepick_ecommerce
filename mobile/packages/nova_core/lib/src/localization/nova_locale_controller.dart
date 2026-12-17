@@ -18,7 +18,7 @@ class NovaLocaleController extends ChangeNotifier {
 class NovaStrings {
   static const Map<String, Map<String, String>> _values = {
     'en': {
-      'brand': 'NOVA HOME', 'tagline': 'A better home. A happier you.', 'home': 'Home',
+      'brand': 'Homepick', 'tagline': 'A better home. A happier you.', 'home': 'Home',
       'shop': 'Shop', 'cart': 'Cart', 'orders': 'Orders', 'account': 'Account',
       'search': 'Search appliances', 'featured': 'Featured products', 'offers': 'Special offers',
       'categories': 'Shop by category', 'add_cart': 'Add to cart', 'checkout': 'Checkout',
@@ -33,7 +33,7 @@ class NovaStrings {
       'save': 'Save', 'cancel': 'Cancel', 'offers_manage': 'Offers', 'overview': 'Overview',
     },
     'ar': {
-      'brand': 'نوفا هوم', 'tagline': 'منزل أفضل، حياة أسعد.', 'home': 'الرئيسية',
+      'brand': 'هوم بيك', 'tagline': 'منزل أفضل، حياة أسعد.', 'home': 'الرئيسية',
       'shop': 'تسوق', 'cart': 'السلة', 'orders': 'طلباتي', 'account': 'حسابي',
       'search': 'ابحث عن الأجهزة', 'featured': 'منتجات مميزة', 'offers': 'عروض خاصة',
       'categories': 'تسوق حسب الفئة', 'add_cart': 'أضف إلى السلة', 'checkout': 'إتمام الشراء',

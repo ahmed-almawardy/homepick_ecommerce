@@ -10,13 +10,49 @@ class NovaBrand extends StatelessWidget {
   final bool dark;
   @override
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
-    Container(width: compact ? 37 : 44, height: compact ? 37 : 44, decoration: BoxDecoration(color: NovaColors.red, borderRadius: BorderRadius.circular(13)), child: const Icon(Icons.home_rounded, color: Colors.white, size: 27)),
+    Container(width: compact ? 37 : 44, height: compact ? 37 : 44, decoration: BoxDecoration(color: NovaColors.red, borderRadius: BorderRadius.circular(13)), padding: EdgeInsets.all(compact ? 6 : 7), child: const CustomPaint(painter: HomepickSymbolPainter(body: Colors.white, pick: Color(0xFFDCF88A)))),
     const SizedBox(width: 10),
     Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-      Text('NOVA HOME', style: TextStyle(color: dark ? Colors.white : NovaColors.charcoal, fontSize: compact ? 15 : 18, fontWeight: FontWeight.w900, letterSpacing: -.3)),
+      Text('Homepick', style: TextStyle(color: dark ? Colors.white : NovaColors.charcoal, fontSize: compact ? 15 : 18, fontWeight: FontWeight.w900, letterSpacing: -.3)),
       if (!compact) Text('A BETTER HOME. A HAPPIER YOU.', style: TextStyle(color: dark ? Colors.white70 : NovaColors.muted, fontSize: 8, fontWeight: FontWeight.w800, letterSpacing: 1)),
     ]),
   ]);
+}
+
+/// The Homepick symbol: a custom H that is also a saltbox house (tall left upright, right
+/// upright and crossbar at the roof pitch) with the "pick" dot in its upper counter.
+/// Same geometry as frontend/public/brand/homepick-mark.svg (48-unit grid).
+class HomepickSymbolPainter extends CustomPainter {
+  const HomepickSymbolPainter({required this.body, required this.pick});
+  final Color body;
+  final Color pick;
+
+  static const List<Offset> _outline = [
+    Offset(10.99, 4.01), Offset(10.78, 4.03), Offset(10.37, 4.11), Offset(10.17, 4.17),
+    Offset(9.78, 4.33), Offset(9.6, 4.43), Offset(9.25, 4.66), Offset(8.94, 4.94),
+    Offset(8.66, 5.25), Offset(8.54, 5.42), Offset(8.43, 5.6), Offset(8.24, 5.98),
+    Offset(8.11, 6.37), Offset(8.06, 6.58), Offset(8.01, 6.99), Offset(8, 44),
+    Offset(17, 44), Offset(17, 28.2), Offset(31, 33.8), Offset(31, 44),
+    Offset(40, 44), Offset(40, 14.86), Offset(31, 11), Offset(31, 24.8),
+    Offset(17, 19.2), Offset(17, 7.2), Offset(16.99, 6.99), Offset(16.94, 6.58),
+    Offset(16.83, 6.17), Offset(16.76, 5.98), Offset(16.67, 5.78), Offset(16.46, 5.42),
+    Offset(16.21, 5.09), Offset(15.91, 4.79), Offset(15.58, 4.54), Offset(15.4, 4.43),
+    Offset(15.22, 4.33), Offset(14.83, 4.17), Offset(14.42, 4.06), Offset(14.01, 4.01),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.shortestSide / 48;
+    canvas.save();
+    canvas.translate((size.width - 48 * scale) / 2, (size.height - 48 * scale) / 2);
+    canvas.scale(scale);
+    canvas.drawPath(Path()..addPolygon(_outline, true), Paint()..color = body);
+    canvas.drawCircle(const Offset(24, 10), 4, Paint()..color = pick);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(HomepickSymbolPainter oldDelegate) => oldDelegate.body != body || oldDelegate.pick != pick;
 }
 
 class NovaEyebrow extends StatelessWidget {
@@ -106,7 +142,7 @@ class NovaProductCard extends StatelessWidget {
 }
 
 class NovaLoading extends StatelessWidget {
-  const NovaLoading({super.key, this.label = 'Loading NOVA HOME…'});
+  const NovaLoading({super.key, this.label = 'Loading Homepick…'});
   final String label;
   @override
   Widget build(BuildContext context) => Center(child: Column(mainAxisSize: MainAxisSize.min, children: [const SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 2.7, color: NovaColors.red)), const SizedBox(height: 13), Text(label, style: Theme.of(context).textTheme.bodySmall)]));

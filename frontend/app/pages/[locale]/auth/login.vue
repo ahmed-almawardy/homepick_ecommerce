@@ -42,7 +42,7 @@ onMounted(() => {
 
 <template>
   <div class="auth-page">
-    <NuxtLink :to="localePath('/')" class="auth-brand"><NovaMark/></NuxtLink>
+    <NuxtLink :to="localePath('/')" class="auth-brand"><HomepickMark /></NuxtLink>
     <div class="auth-card">
       <span class="eyebrow">{{ t('authPage.loginEyebrow') }}</span>
       <h1>{{ t('authPage.loginTitle') }}</h1>

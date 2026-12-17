@@ -31,7 +31,7 @@ class NovaCustomerApp extends StatelessWidget {
   const NovaCustomerApp({super.key});
   @override
   Widget build(BuildContext context) => Consumer<NovaLocaleController>(builder: (context, locale, _) => MaterialApp(
-    title: 'NOVA HOME', debugShowCheckedModeBanner: false,
+    title: 'Homepick', debugShowCheckedModeBanner: false,
     theme: NovaTheme.light, locale: locale.locale,
     supportedLocales: const [Locale('en'), Locale('ar')],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,

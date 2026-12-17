@@ -11,7 +11,7 @@ const records = shallowRef<Suggestion[]>([])
 const retry = ref(0)
 const loading = ref(true)
 const failed = ref(false)
-useHead(() => ({ title: t('discovery.history') + ' | Nova Home' }))
+useHead(() => ({ title: t('discovery.history') + ' | Homepick' }))
 function clearAll() {
   if (window.confirm(t('discovery.confirm'))) remove()
 }
@@ -70,7 +70,7 @@ onMounted(() => {
         </button>
       </div>
     </div>
-    <p v-else-if="loading" role="status">{{ t('common.loading') }}</p>
+    <HomepickLoader v-else-if="loading" />
     <div v-else class="empty-state">
       <p>{{ t('discovery.empty') }}</p>
       <NuxtLink :to="localePath('/products')" class="primary-pill">{{ t('nav.shopAll') }}</NuxtLink>

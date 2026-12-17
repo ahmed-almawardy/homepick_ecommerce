@@ -1,4 +1,4 @@
-# NOVA HOME Admin Dashboard Release
+# Homepick Admin Dashboard Release
 
 ## Entry points
 
@@ -6,7 +6,7 @@
 - Dashboard: `http://localhost:3000/admin`
 - Backend OpenAPI (development): `http://localhost:8000/docs`
 
-The admin app uses NOVA HOME's storefront palette: red, charcoal, white and neutral greys. It is a separate workspace from the customer storefront.
+The admin app uses Homepick's storefront palette: red, charcoal, white and neutral greys. It is a separate workspace from the customer storefront.
 
 ## Admin access
 
@@ -57,7 +57,7 @@ Admin image upload accepts JPEG, PNG or WebP up to 10 MB. The API checks image f
 - Development: persisted in `backend/media`.
 - Production: persisted in the `media_prod` Docker volume.
 
-Back up the media volume alongside PostgreSQL. The bundled generic product renders are original NOVA HOME sample imagery, not manufacturer-authorized photographs. Replace them with licensed manufacturer/distributor assets before launch.
+Back up the media volume alongside PostgreSQL. The bundled generic product renders are original Homepick sample imagery, not manufacturer-authorized photographs. Replace them with licensed manufacturer/distributor assets before launch.
 
 ## Upgrade safely
 

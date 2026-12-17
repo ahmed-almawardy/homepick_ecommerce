@@ -1,0 +1,167 @@
+/* Homepick logo (components/HomepickMark.vue).
+   Loaded after the other stylesheets. The logo keeps the .nova-word class so every existing
+   breakpoint that sets its font-size still sizes it; both SVGs are 1.2104em tall. */
+.nova-word.brand-logo {
+  --brand-pick: #bf4b1c;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  color: var(--forest, #1c3326);
+  line-height: 1;
+}
+.nova-word.brand-logo svg.brand-symbol,
+.nova-word.brand-logo .brand-wordmark svg {
+  display: block;
+  width: auto;
+  height: 1.2104em;
+  color: inherit;
+  transform: none;
+  overflow: visible;
+}
+.nova-word.brand-logo .brand-wordmark {
+  display: block;
+}
+/* The pick lifts slightly on hover, in place of the old rotating flower. */
+.nova-word.brand-logo .pick {
+  transition: transform 0.25s ease;
+}
+a:hover > .nova-word.brand-logo .pick,
+a:focus-visible > .nova-word.brand-logo .pick {
+  transform: translateY(-1.5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-word.brand-logo .pick {
+    transition: none;
+  }
+}
+/* Dark admin sidebar: light logo with a lime pick. */
+.admin-sidebar .nova-word.brand-logo {
+  --brand-pick: #dcf88a;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ loading
+   components/HomepickLoader.vue and PageLoadingOverlay.vue: the H inside a ring; an arc
+   and the orange pick circle it until the data is ready. */
+.hp-loader {
+  --hp-ink: var(--forest, #1c3326);
+  --hp-pick: #bf4b1c;
+  --hp-size: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 16px;
+  color: var(--hp-ink);
+  font-size: 14px;
+  text-align: center;
+}
+.hp-loader--inline {
+  --hp-size: 22px;
+  display: inline-flex;
+  flex-direction: row;
+  gap: 8px;
+  padding: 0;
+  vertical-align: middle;
+}
+.hp-loader--overlay {
+  --hp-size: 104px;
+  gap: 18px;
+  padding: 0;
+}
+.hp-loader-art {
+  display: block;
+  width: var(--hp-size);
+  height: var(--hp-size);
+  flex: none;
+  overflow: visible;
+}
+.hp-loader-track {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  opacity: 0.12;
+}
+.hp-loader-arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  /* A quarter of the ring (2π·29 ≈ 182.2), starting at 12 o'clock and ending at the pick. */
+  stroke-dasharray: 45.55 136.65;
+  transform: rotate(-90deg);
+  transform-origin: 32px 32px;
+}
+.hp-loader-pick {
+  fill: var(--hp-pick);
+}
+.hp-loader-h {
+  fill: currentColor;
+}
+.hp-loader-orbit {
+  transform-origin: 32px 32px;
+  animation: hp-orbit 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes hp-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hp-loader-label {
+  color: var(--muted, #69737d);
+  line-height: 1.4;
+}
+.hp-loader--inline .hp-loader-label {
+  color: inherit;
+}
+.hp-loader-word {
+  font-size: 26px;
+}
+.hp-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Without motion: the arc stays still and the pick gently fades instead of circling. */
+@media (prefers-reduced-motion: reduce) {
+  .hp-loader-orbit {
+    animation: hp-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes hp-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+/* Full-screen overlay while a page change loads its data. */
+.hp-page-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: rgba(252, 251, 246, 0.94);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.hp-overlay-enter-active,
+.hp-overlay-leave-active {
+  transition: opacity 0.18s ease;
+}
+.hp-overlay-enter-from,
+.hp-overlay-leave-to {
+  opacity: 0;
+}
+
+/* Admin session check fills the screen. */
+.admin-loading-screen {
+  display: grid;
+  place-items: center;
+}

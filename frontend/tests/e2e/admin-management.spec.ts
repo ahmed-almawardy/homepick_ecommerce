@@ -14,7 +14,7 @@ async function authenticateAsAdmin(page: Page) {
 
 const emptyList = { items: [], total: 0, page: 1, page_size: 25 }
 
-test.describe('NOVA HOME admin catalog and commerce management', () => {
+test.describe('Homepick admin catalog and commerce management', () => {
   test('creates a product and uploads a real image asset', async ({ page }) => {
     await authenticateAsAdmin(page)
     const savedProducts: Array<Record<string, unknown>> = []

@@ -33,7 +33,7 @@ async function refreshRatings() {
   await refreshNuxtData('product-' + slug.value)
 }
 const item = computed(() => product.value)
-useHead(() => ({ title: item.value ? item.value.name + ' | Nova Home' : t('studio.unavailable') }))
+useHead(() => ({ title: item.value ? item.value.name + ' | Homepick' : t('studio.unavailable') }))
 if (!item.value)
   throw createError(
     detailError.value?.statusCode === 404
@@ -341,7 +341,7 @@ onBeforeUnmount(() => {
 
       <section class="market-product-info">
         <div class="market-brand-row">
-          <span>{{ displayed.brand || item.brand || 'NOVA HOME' }}</span><span
+          <span>{{ displayed.brand || item.brand || 'Homepick' }}</span><span
             v-if="displayed.badge"
             class="market-info-badge"
             >{{ displayed.badge }}</span
@@ -532,7 +532,7 @@ onBeforeUnmount(() => {
           </p>
         </div>
         <div class="market-seller-info">
-          <b>{{ locale === 'ar' ? 'البائع' : 'Sold by' }}</b><span>NOVA HOME</span>
+          <b>{{ locale === 'ar' ? 'البائع' : 'Sold by' }}</b><span>Homepick</span>
         </div>
         <NuxtLink :to="localePath('/cart')" class="market-cart-link">{{
           locale === 'ar' ? 'عرض سلة التسوق' : 'View shopping cart'

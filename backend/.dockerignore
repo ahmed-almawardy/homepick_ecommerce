@@ -1,11 +1,35 @@
-__pycache__
-*.py[cod]
-.pytest_cache
-.venv
+# Build context for the API image (docker-compose.*.yml: context ./backend).
+# Keep secrets, local data and development-only files out of the image.
+# Note: unlike .gitignore, a pattern only matches in subfolders when it starts with **/.
+
+# Secrets
 .env
+.env.*
+
+# Local data: the image creates empty receipts/ and media/; deployments use volumes
 receipts/*
 !receipts/.gitkeep
+media/*
+!media/.gitkeep
 
+# Tests run on the host (make test-backend), not in the image
+tests/
+**/.pytest_cache
+.coverage
+.coverage.*
+htmlcov
+
+# Caches, virtualenvs and build output (Cython is compiled inside the image)
+**/__pycache__
+**/*.py[cod]
+**/.mypy_cache
+**/.ruff_cache
+.venv
 build/
-*.so
-*.pyd
+**/*.so
+**/*.pyd
+
+# Misc
+.git
+**/*.log
+**/.DS_Store

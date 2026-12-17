@@ -1,4 +1,8 @@
-# Nova Home Atelier v6
+# Homepick Atelier v6
+
+![Homepick](frontend/public/brand/homepick-logo.svg)
+
+Formerly NOVA HOME. Logo, colours and what the rename changed: [docs/BRAND.md](docs/BRAND.md).
 
 A bilingual home appliance store built with Nuxt 4, Bun, Three.js and FastAPI. This release adds two product recommendation rows and a browsing history page. The original Flutter projects are included unchanged.
 
@@ -17,7 +21,7 @@ Open a product and go back to the catalog. Its photo now has a small “Seen bef
 
 The browser stores the 200 most recently opened product IDs in local storage. Tabs, languages and accounts in the same browser profile share this history. Clearing site data removes it. No account is required. If storage is unavailable, history lasts for the current app session.
 
-For v4 or v5 development stores, update both the backend and frontend in your existing project directory. Keep your .env, uploads and volumes, then run `./start-local.sh`. This update requires no new dependencies, migration or seed.
+For v4 or v5 development stores, update both the backend and frontend in your existing project directory. Keep your .env, uploads and volumes, then run `./scripts/start-local.sh`. This update requires no new dependencies, migration or seed.
 
 ## Product photos and options
 
@@ -33,14 +37,14 @@ Use the share icon on any option to copy its link or open the device share sheet
 
 ## Upgrading from v3 or earlier
 
-Back up your database and keep the existing development project directory, environment file, volumes and uploaded media. Update both the frontend and backend, then run `./start-local.sh` without seeding. The API startup runs `alembic upgrade head` to create the reviews table in migration `0004_verified_reviews`. When deploying separately, run the migration against the store database before starting the new API.
+Back up your database and keep the existing development project directory, environment file, volumes and uploaded media. Update both the frontend and backend, then run `./scripts/start-local.sh` without seeding. The API startup runs `alembic upgrade head` to create the reviews table in migration `0004_verified_reviews`. When deploying separately, run the migration against the store database before starting the new API.
 
 ## Start here
 
 From the extracted project directory, use Docker Compose v2 with support for `up --wait`, Bash and a free local port 3000.
 
 ```bash
-./start-local.sh --seed
+./scripts/start-local.sh --seed
 ```
 
 Open [English](http://localhost:3000/en) or [Arabic](http://localhost:3000/ar). Select **View in 3D** on the first campaign or a supported product page. For a quick tour, open [Forma](http://localhost:3000/en/products/nova-forma-espresso-machine), rotate the product and switch between Burnt orange, Sage green and Vanilla cream. The finish, stock and price follow the selected variant. Single-option products hide the variant selector.
@@ -49,7 +53,7 @@ Select **Compare** on a product card or product page, then add another from [Com
 
 The development dataset contains 33 appliances across seven categories, 59 active variants and four campaigns. To expand an existing development installation, keep its Compose project name and database volume, back up the database, update the source files, then run the command above. It inserts missing demo SKUs and keeps existing stock and prices. It also repairs legacy placeholder images and can add the original two variants on an untouched starter cooker. Avoid seeding a live commercial database.
 
-Use `./start-local.sh` without the seed option for an existing catalog. Keep your original project folder and .env, database volumes and uploaded media when upgrading. The script preserves an existing .env and uses the original Compose project names. Only use a development .env with this script. Stop the stack with `make down`. Check logs with `make logs`.
+Use `./scripts/start-local.sh` without the seed option for an existing catalog. Keep your original project folder and .env, database volumes and uploaded media when upgrading. The script preserves an existing .env and uses the original Compose project names. Only use a development .env with this script. Stop the stack with `make down`. Check logs with `make logs`.
 
 For the private dashboard, register a customer locally, replace the example address with that account's email and run the following command. Then sign in at [Admin](http://localhost:3000/admin/login).
 
@@ -75,7 +79,7 @@ See [implementation and validation](docs/STUDIO.md) for the model registry, Cyth
 
 - The category navigation uses a hover/focus mega-menu with grouped, multi-column links. On touch-sized screens each category also has a dedicated expand button because mobile browsers do not have hover.
 - The homepage places a four-slide `FeaturedOffersCarousel` directly after the category navigation. It advances left every five seconds, pauses while hovered/focused or when reduced motion is requested, and supports previous/next arrows plus four centered pagination dots.
-- Offer artwork lives in `frontend/public/images/offers/`; the slide definitions and wraparound behavior are in `frontend/app/composables/offerCarouselCore.ts`. Replace these neutral NOVA HOME assets with campaign images that you own or are licensed to use.
+- Offer artwork lives in `frontend/public/images/offers/`; the slide definitions and wraparound behavior are in `frontend/app/composables/offerCarouselCore.ts`. Replace these neutral Homepick assets with campaign images that you own or are licensed to use.
 - Localized routes are `/en` and `/ar`. Translation files are discovered from `frontend/app/locales/*.json`; each catalog declares `languageName` and `direction` (`ltr` or `rtl`). Add further locales by following [`docs/LOCALIZATION.md`](docs/LOCALIZATION.md). Missing keys fall back to English, and the frontend unit tests check that the English and Arabic catalogs remain in sync.
 
 ## Included
@@ -142,7 +146,7 @@ For production, use the public HTTPS origin (the same host that proxies `/api/*`
 
 **Account matching rule:** Google/Apple accounts with a provider-verified email may be attached to the existing customer with that same email. The backend refuses to merge an unverified email claim. A logged-in customer can explicitly link another configured identity through `/api/v1/auth/{provider}/link`. Provider identities are unique by `(provider, subject)`; a provider account cannot be linked to two customers.
 
-**Instagram limitation:** there is no supported general-purpose Instagram personal-account OAuth sign-up for an ordinary shopping customer. Meta's current Instagram APIs are for professional Business/Creator accounts, not personal shopper accounts. Instagram Basic Display (the older consumer-profile API) was discontinued. For this reason, NOVA HOME does not show a misleading “Sign up with Instagram” button. A separate “Connect Instagram Business” feature can be implemented for the store owner's professional account, but it must not be used as consumer customer authentication.
+**Instagram limitation:** there is no supported general-purpose Instagram personal-account OAuth sign-up for an ordinary shopping customer. Meta's current Instagram APIs are for professional Business/Creator accounts, not personal shopper accounts. Instagram Basic Display (the older consumer-profile API) was discontinued. For this reason, Homepick does not show a misleading “Sign up with Instagram” button. A separate “Connect Instagram Business” feature can be implemented for the store owner's professional account, but it must not be used as consumer customer authentication.
 
 ### OAuth troubleshooting
 
@@ -172,13 +176,16 @@ Customers must explicitly opt in using the registration checkbox. The implementa
 
 ## Production deployment
 
-1. Provision a Linux host with Docker Engine/Compose v2, a domain and an HTTPS-terminating reverse proxy/load balancer. This stack's included Nginx file is an HTTP reverse-proxy example; terminate TLS at a managed load balancer/CDN or adapt Nginx with your real certificates before public launch.
-2. Clone the repository to the server and create `.env` from `.env.production.example`.
-3. Set unique high-entropy `SECRET_KEY`, `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, real provider credentials, production hostnames, `CORS_ORIGINS`, and `COOKIE_SECURE=true`.
-4. Confirm the public HTTPS frontend/API origins and OAuth callback URLs.
-5. Run `docker compose -f docker-compose.prod.yml up -d --build`.
-6. Confirm migrations and health: `docker compose -f docker-compose.prod.yml exec api alembic current` and `curl https://store.example.com/health`.
-7. Seed the catalog once if this is a new empty database: `docker compose -f docker-compose.prod.yml exec api python -m app.seed`.
+Production and staging run PostgreSQL, Redis, the API and the storefront in Docker. Nginx runs on the host, configured from `nginx-config/ecommerce` with the hostname from `NGINX_SERVER_NAME` in `.env` (default `portal.homepickeg.com`), and Let's Encrypt certificates are issued by a certbot container into the host's `/etc/letsencrypt`. The full guide is **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**: development, server setup, production and staging deploys, Nginx, issuing certificates and renewing them.
+
+In short, on the server:
+
+```bash
+cp .env.production.example .env          # fill in secrets; NGINX_SERVER_NAME defaults to portal.homepickeg.com
+make prod                                 # containers
+sudo ./scripts/certbot-issue.sh -e ops@example.com   # Nginx site + certificate + HTTPS
+sudo ./scripts/certbot-renew.sh --dry-run            # then add certbot-renew.sh to root's crontab
+```
 
 Production containers use restart policies, a private database/Redis network, persistent volumes and a non-root API process. Before a real launch, configure backups, log aggregation, monitoring, TLS, firewall policy, admin/catalog operations, transactional email, rate limiting, CSRF/origin controls, email/phone verification and a tested restore procedure. Review cookie domain/path and same-site policy if frontend/API use different registrable domains.
 
@@ -305,11 +312,11 @@ The dashboard supports Week, Month, Year and custom date ranges. It reports paid
 
 The dashboard includes product create/update/archive, offer create/update/activate/deactivate/delete, customer lookup, order listing and payment ledger views. Offer campaigns support separate English and Arabic headings and subtitles, start/end schedules, display order and a local image URL. The public carousel consumes the four highest-priority active offers.
 
-Product and offer images can use local storefront paths such as `/images/products/refrigerator.webp` and `/images/offers/offer-1.webp`, approved HTTPS media URLs, or images uploaded directly from the admin forms. Admin uploads accept JPEG, PNG and WebP files up to 10 MB, validate file signatures, and save them under `MEDIA_DIR` (default `/app/media`). Development persists files in `backend/media`; production persists them in the `media_prod` Docker volume. Back up this volume alongside PostgreSQL. The bundled sample images are original generic NOVA HOME appliance photography, not manufacturer-authorized brand photography; replace them with licensed manufacturer/distributor product images before commercial launch.
+Product and offer images can use local storefront paths such as `/images/products/refrigerator.webp` and `/images/offers/offer-1.webp`, approved HTTPS media URLs, or images uploaded directly from the admin forms. Admin uploads accept JPEG, PNG and WebP files up to 10 MB, validate file signatures, and save them under `MEDIA_DIR` (default `/app/media`). Development persists files in `backend/media`; production persists them in the `media_prod` Docker volume. Back up this volume alongside PostgreSQL. The bundled sample images are original generic Homepick appliance photography, not manufacturer-authorized brand photography; replace them with licensed manufacturer/distributor product images before commercial launch.
 
 ## Flutter mobile applications
 
-The `mobile/` workspace contains separate NOVA HOME customer and administrator Flutter apps. Each targets Android and iOS. See [`mobile/README.md`](mobile/README.md) for native runner generation, API configuration, testing, CI, and release-build instructions.
+The `mobile/` workspace contains separate Homepick customer and administrator Flutter apps. Each targets Android and iOS. See [`mobile/README.md`](mobile/README.md) for native runner generation, API configuration, testing, CI, and release-build instructions.
 
 ## Product galleries and selectable variants
 

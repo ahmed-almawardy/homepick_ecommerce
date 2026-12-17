@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test.describe('NOVA HOME storefront UI', () => {
+test.describe('Homepick storefront UI', () => {
   test('renders the English home page and primary shopping navigation', async ({ page }) => {
     await page.goto('/en')
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')

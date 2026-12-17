@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_env: Literal["development", "test", "production"] = "development"
-    app_name: str = "NOVA HOME API"
+    app_name: str = "Homepick API"
     debug: bool = False
     secret_key: SecretStr = SecretStr("unsafe-development-secret-change-me")
     access_token_minutes: int = 15

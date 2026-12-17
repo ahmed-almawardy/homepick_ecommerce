@@ -1,4 +1,4 @@
-# Nova Home web release • December 2026
+# Homepick web release • December 2026
 
 ## Interactive product display
 

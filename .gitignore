@@ -3,6 +3,7 @@
 !.env.example
 !.env.development.example
 !.env.production.example
+!.env.staging.example
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -45,3 +46,36 @@ build/
 backend/build/
 *.so
 *.pyd
+
+# Logs, OS and editor files
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+
+# Python tooling caches and reports
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# Nuxt / Nitro caches
+.nitro/
+.cache/
+.data/
+*.tsbuildinfo
+.eslintcache
+
+# Secrets: TLS private keys, certificates and app-signing keystores
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+**/android/key.properties
+
+# Logo build downloads (scripts/brand, see docs/BRAND.md)
+fontsource-manrope-*.tgz

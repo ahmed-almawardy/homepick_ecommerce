@@ -22,7 +22,7 @@ void main() {
 class NovaAdminApp extends StatelessWidget {
   const NovaAdminApp({super.key});
   @override Widget build(BuildContext context) => Consumer<NovaLocaleController>(builder: (context, locale, _) => MaterialApp(
-    title: 'NOVA HOME Admin', debugShowCheckedModeBanner: false, theme: NovaTheme.light, locale: locale.locale,
+    title: 'Homepick Admin', debugShowCheckedModeBanner: false, theme: NovaTheme.light, locale: locale.locale,
     supportedLocales: const [Locale('en'), Locale('ar')],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
     builder: (context, child) => Directionality(textDirection: locale.direction, child: child ?? const SizedBox.shrink()),

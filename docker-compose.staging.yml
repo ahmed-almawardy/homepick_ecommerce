@@ -1,0 +1,102 @@
+# Staging: production-style builds on a separate Compose project, env file and volumes,
+# so it can share a host with production. Always run it with its own env file:
+#   docker compose --env-file .env.staging -f docker-compose.staging.yml up -d --build
+# The storefront runs the compiled Nuxt build with Bun; FastAPI runs Uvicorn with
+# several worker processes. Both are published on 127.0.0.1 only, for the host's Nginx.
+name: homepick-staging
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nova_home
+      POSTGRES_USER: nova
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.staging}
+    volumes: ["postgres_staging_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nova -d nova_home"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [private]
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env.staging}"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env.staging}
+    volumes: ["redis_staging_data:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [private]
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env.staging
+    environment:
+      DATABASE_URL: postgresql+asyncpg://nova:${POSTGRES_PASSWORD}@db:5432/nova_home
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      APP_ENV: production  # backend accepts development|test|production; staging uses production checks
+      DEBUG: "false"
+      COOKIE_SECURE: "true"
+    # FastAPI in workers mode: Uvicorn starts API_WORKERS processes (no --reload).
+    command: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers ${API_WORKERS:-2} --proxy-headers --forwarded-allow-ips=*"
+    ports: ["127.0.0.1:${API_HOST_PORT:-8200}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    volumes: ["receipts_staging:/app/receipts", "media_staging:/app/media"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [private, edge]
+  frontend:
+    # frontend/Dockerfile runs `bun run build` while building the image.
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      API_INTERNAL_URL: http://api:8000
+      NUXT_API_INTERNAL_BASE: http://api:8000
+      NUXT_PUBLIC_BRAND_NAME: Homepick
+    # Bun serves the compiled Nuxt output (same as `bun run start`); no dev server or hot reload.
+    command: ["bun", ".output/server/index.mjs"]
+    ports: ["127.0.0.1:${FRONTEND_HOST_PORT:-3200}:3000"]
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/en').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 12s
+      retries: 12
+    depends_on:
+      api: { condition: service_healthy }
+    networks: [edge]
+  # One-off container used by scripts/certbot-issue.sh --stack staging and certbot-renew.sh.
+  # Writes certificates to the host's /etc/letsencrypt, read by the host's Nginx.
+  certbot:
+    image: certbot/certbot:latest
+    profiles: ["tools"]
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt
+      - /var/www/certbot:/var/www/certbot
+      - letsencrypt_lib:/var/lib/letsencrypt
+networks:
+  edge:
+  private:
+    internal: true
+volumes:
+  postgres_staging_data:
+  redis_staging_data:
+  receipts_staging:
+  media_staging:
+  letsencrypt_lib:

@@ -45,7 +45,7 @@ onMounted(async () => {
   <section class="page-hero compact">
     <div class="container">
       <div class="breadcrumbs"><NuxtLink to="/">Home</NuxtLink><span>/</span><span>My account</span></div>
-      <span class="eyebrow">YOUR NOVA HOME</span>
+      <span class="eyebrow">YOUR HOMEPICK ACCOUNT</span>
       <h1>My account</h1>
       <p>Your details and a place to keep your shopping organised.</p>
     </div>
@@ -71,7 +71,7 @@ onMounted(async () => {
     </div>
 
     <div v-else class="account-guest">
-      <h2>Welcome to NOVA HOME</h2>
+      <h2>Welcome to Homepick</h2>
       <p>Sign in to view your account, or create an account to make checkout easier.</p>
       <div>
         <NuxtLink to="/auth/login" class="btn btn-primary">Sign in <span>→</span></NuxtLink>

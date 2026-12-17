@@ -28,10 +28,10 @@ async function submit() {
 <template>
   <div class="admin-login-page">
     <div class="admin-login-card">
-      <NuxtLink to="/en" class="admin-brand"><NovaMark/></NuxtLink>
+      <NuxtLink to="/en" class="admin-brand"><HomepickMark /></NuxtLink>
       <span class="admin-login-eyebrow">SECURE ADMINISTRATION</span>
       <h1>Welcome back.</h1>
-      <p>Sign in with your administrator account to manage the NOVA HOME store.</p>
+      <p>Sign in with your administrator account to manage the Homepick store.</p>
       <form @submit.prevent="submit">
         <label>Email address<input v-model="email" type="email" autocomplete="username" required></label>
         <label>Password<input v-model="password" type="password" autocomplete="current-password" required></label>

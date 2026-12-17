@@ -27,7 +27,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     version="1.0.0",
-    description="NOVA HOME commerce API — catalog, customer identity, checkout, Kashier and WhatsApp integrations.",
+    description="Homepick commerce API — catalog, customer identity, checkout, Kashier and WhatsApp integrations.",
     docs_url="/docs" if settings.app_env != "production" else None,
     redoc_url=None,
     lifespan=lifespan,

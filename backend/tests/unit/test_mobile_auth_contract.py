@@ -32,7 +32,7 @@ def test_mobile_response_contract_contains_tokens_and_user():
         refresh_expires_in=1209600,
         user=UserOut(
             id="00000000-0000-0000-0000-000000000001",
-            name="NOVA Customer",
+            name="Homepick Customer",
             email="shopper@example.com",
             phone="+201000000000",
             whatsapp_opt_in=False,
@@ -53,7 +53,7 @@ def test_mobile_token_response_uses_the_server_token_pair():
     from app.models import User
 
     user = User(
-        id=uuid4(), name="NOVA Mobile", email="mobile@example.com", phone="+201000000000",
+        id=uuid4(), name="Homepick Mobile", email="mobile@example.com", phone="+201000000000",
         whatsapp_opt_in=False, email_verified=True, is_active=True, role="customer",
     )
     pair = {

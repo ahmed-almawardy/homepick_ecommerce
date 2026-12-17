@@ -82,7 +82,7 @@ function search() {
 <template>
   <header class="store-header">
     <div class="container shop-head">
-      <NuxtLink :to="localePath('/')" aria-label="Nova Home"><NovaMark /></NuxtLink>
+      <NuxtLink :to="localePath('/')" aria-label="Homepick home page"><HomepickMark /></NuxtLink>
       <form class="nova-search" role="search" @submit.prevent="search">
         <Search :size="21" />
         <input

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test.describe('NOVA HOME shopping flows', () => {
+test.describe('Homepick shopping flows', () => {
   test('adds a featured product to the cart and persists it after navigation', async ({ page }) => {
     await page.goto('/')
     const addButton = page.getByRole('button', { name: /add to cart/i }).first()

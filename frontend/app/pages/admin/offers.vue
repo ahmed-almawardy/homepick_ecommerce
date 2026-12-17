@@ -89,7 +89,7 @@ onMounted(load)
       </form>
     </section>
     <section class="admin-panel admin-list-panel"><div class="admin-panel-heading"><div><h2>Offer library</h2><p>Manage every homepage banner campaign.</p></div></div>
-      <div v-if="loading" class="admin-loading-inline">Loading offers…</div>
+      <HomepickLoader v-if="loading" label="Loading offers…" />
       <div v-else-if="offers.length" class="admin-offer-grid"><article v-for="offer in offers" :key="offer.id" class="admin-offer-card"><img :src="offer.image_url" :alt="offer.title"><div class="admin-offer-copy"><div><span class="admin-status" :class="offer.is_active ? 'status-paid' : 'status-failed'">{{ offer.is_active ? 'Active' : 'Inactive' }}</span><small>Priority {{ offer.sort_order }}</small></div><h3>{{ offer.title }}</h3><p>{{ offer.subtitle }}</p><small class="admin-muted">{{ offer.image_url }}</small><div class="admin-row-actions"><button @click="edit(offer)">Edit</button><button @click="toggle(offer)">{{ offer.is_active ? 'Deactivate' : 'Activate' }}</button><button class="danger" @click="remove(offer)">Delete</button></div></div></article></div>
       <div v-else class="admin-empty-chart compact-empty">No offers yet. Create the first banner above.</div>
     </section>

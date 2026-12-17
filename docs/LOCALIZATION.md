@@ -1,6 +1,6 @@
 # Adding storefront translations
 
-NOVA HOME uses JSON message catalogs and locale-prefixed Nuxt routes. The locale file name is the URL prefix:
+Homepick uses JSON message catalogs and locale-prefixed Nuxt routes. The locale file name is the URL prefix:
 
 - `frontend/app/locales/en.json` → `/en`
 - `frontend/app/locales/ar.json` → `/ar`

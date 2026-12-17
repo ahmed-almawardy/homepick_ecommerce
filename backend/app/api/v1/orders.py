@@ -186,7 +186,7 @@ async def download_receipt(
         raise HTTPException(status_code=404, detail="Receipt is not available yet")
     return FileResponse(
         order.receipt_path, media_type="application/pdf",
-        filename=f"NOVA-HOME-{order.order_number}-receipt.pdf",
+        filename=f"HOMEPICK-{order.order_number}-receipt.pdf",
     )
 
 

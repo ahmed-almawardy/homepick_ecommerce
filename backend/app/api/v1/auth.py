@@ -166,7 +166,7 @@ async def register(payload: RegisterRequest, response: Response, background: Bac
     set_auth_cookies(response, create_token_pair(str(user.id)))
     if user.whatsapp_opt_in and user.phone:
         background.add_task(send_welcome, user.phone, user.name)
-    return AuthMessage(message="Your NOVA HOME account has been created", user=UserOut.model_validate(user))
+    return AuthMessage(message="Your Homepick account has been created", user=UserOut.model_validate(user))
 
 
 @router.post("/login", response_model=AuthMessage)
@@ -316,7 +316,7 @@ async def oauth_callback(provider: str, request: Request, db: AsyncSession = Dep
                 )
             )
             if existing_identity and str(existing_identity.user_id) != link_user_id:
-                raise ValueError("This provider account is already connected to another NOVA HOME account.")
+                raise ValueError("This provider account is already connected to another Homepick account.")
             if not existing_identity:
                 db.add(AuthIdentity(user_id=UUID(link_user_id), provider=provider, subject=subject, provider_email=email))
                 await db.commit()

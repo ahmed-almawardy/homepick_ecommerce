@@ -23,7 +23,7 @@ async def promote(email: str) -> None:
 
 
 async def main() -> None:
-    parser = argparse.ArgumentParser(description="NOVA HOME administrator account management")
+    parser = argparse.ArgumentParser(description="Homepick administrator account management")
     sub = parser.add_subparsers(dest="command", required=True)
     promote_parser = sub.add_parser("promote", help="Promote an existing account to admin")
     promote_parser.add_argument("email")

@@ -1,0 +1,106 @@
+# Homepick e-commerce site for the host's Nginx.
+#
+# Installed to /etc/nginx/sites-available/ecommerce by scripts/nginx-update.sh
+# (snippets/ go to /etc/nginx/snippets/). Edit this file in the project, never on
+# the server, then run:  sudo ./scripts/nginx-update.sh
+#
+# {{PLACEHOLDERS}} are filled in from the env files when the site is installed:
+#
+#   placeholder                  env file      variable             default
+#   {{PROD_SERVER_NAME}}         .env          NGINX_SERVER_NAME    portal.homepickeg.com
+#   {{PROD_API_PORT}}            .env          API_HOST_PORT        8000
+#   {{PROD_FRONTEND_PORT}}       .env          FRONTEND_HOST_PORT   3000
+#   {{STAGING_SERVER_NAME}}      .env.staging  NGINX_SERVER_NAME    staging.portal.homepickeg.com
+#   {{STAGING_API_PORT}}         .env.staging  API_HOST_PORT        8200
+#   {{STAGING_FRONTEND_PORT}}    .env.staging  FRONTEND_HOST_PORT   3200
+#   {{ALL_SERVER_NAMES}}         production names, plus staging names when .env.staging exists
+#
+# Staging is only served when .env.staging exists on the server.
+#
+# Each HTTPS server sits between "# @https <stack>" and "# @end" markers.
+# nginx-update.sh leaves a block out until its certificate exists, so Nginx can
+# start before scripts/certbot-issue.sh has run.
+
+upstream ecommerce_prod_api      { server 127.0.0.1:{{PROD_API_PORT}}; }
+upstream ecommerce_prod_frontend { server 127.0.0.1:{{PROD_FRONTEND_PORT}}; }
+
+upstream ecommerce_staging_api      { server 127.0.0.1:{{STAGING_API_PORT}}; }
+upstream ecommerce_staging_frontend { server 127.0.0.1:{{STAGING_FRONTEND_PORT}}; }
+
+# ---------------------------------------------------------------- HTTP (port 80)
+# Answers Let's Encrypt challenges and redirects everything else to HTTPS.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name {{ALL_SERVER_NAMES}};
+
+    include snippets/ecommerce-acme.conf;
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# ---------------------------------------------------------------- production
+# @https prod
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name {{PROD_SERVER_NAME}};
+
+    ssl_certificate     /etc/letsencrypt/live/homepick/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/homepick/privkey.pem;
+    include snippets/ecommerce-ssl.conf;
+
+    # Supports 10 MiB image uploads and 50 MiB MP4/WebM uploads.
+    client_max_body_size 60m;
+
+    location = /health {
+        proxy_pass http://ecommerce_prod_api/health;
+        include snippets/ecommerce-proxy.conf;
+    }
+    location /api/ {
+        proxy_pass http://ecommerce_prod_api/api/;
+        include snippets/ecommerce-proxy.conf;
+    }
+    location / {
+        proxy_pass http://ecommerce_prod_frontend;
+        include snippets/ecommerce-proxy.conf;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}
+# @end
+
+# ---------------------------------------------------------------- staging
+# @https staging
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name {{STAGING_SERVER_NAME}};
+
+    ssl_certificate     /etc/letsencrypt/live/homepick-staging/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/homepick-staging/privkey.pem;
+    include snippets/ecommerce-ssl.conf;
+
+    # Keep staging out of search engines.
+    add_header X-Robots-Tag "noindex, nofollow" always;
+
+    client_max_body_size 60m;
+
+    location = /health {
+        proxy_pass http://ecommerce_staging_api/health;
+        include snippets/ecommerce-proxy.conf;
+    }
+    location /api/ {
+        proxy_pass http://ecommerce_staging_api/api/;
+        include snippets/ecommerce-proxy.conf;
+    }
+    location / {
+        proxy_pass http://ecommerce_staging_frontend;
+        include snippets/ecommerce-proxy.conf;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}
+# @end

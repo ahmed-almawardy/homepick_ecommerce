@@ -3,7 +3,7 @@ import { X, Plus, ArrowUpRight, Scale } from '@lucide/vue'
 import { resolveSelectedVariant } from '~/composables/productVariantCore'
 import { fallbackProducts, demoSpecs, type ProductDetail } from '~/utils/catalog'
 const { t, localePath, locale } = useLocale()
-useHead(() => ({ title: t('compare.title') + ' | Nova Home' }))
+useHead(() => ({ title: t('compare.title') + ' | Homepick' }))
 const { choices, ready, select, toggle, clear, visible, contains } = useCompare()
 const demo = useRuntimeConfig().public.demoCatalog
 const api = useStoreApi()
@@ -144,7 +144,7 @@ const labels: Record<string, string> = {
         type="search"
         :placeholder="t('nav.search')"
       />
-      <div v-if="loading" role="status">{{ t('compare.loading') }}</div>
+      <HomepickLoader v-if="loading" size="inline" :label="t('compare.loading')" />
       <div v-else-if="!suggestions.length">{{ t(offline ? 'studio.offline' : 'productsPage.none') }}</div>
       <div v-else class="suggestions">
         <button v-for="p in suggestions" :key="p.slug" @click="add(p.slug)">
@@ -183,7 +183,8 @@ const labels: Record<string, string> = {
                 </select>
                 <b>{{ money(v?.price ?? p.price) }}</b>
               </template>
-              <span v-else>{{ p === null ? t('studio.unavailable') : t('compare.loading') }}</span>
+              <span v-else-if="p === null">{{ t('studio.unavailable') }}</span>
+              <HomepickLoader v-else size="inline" :label="t('compare.loading')" />
             </th>
           </tr>
         </thead>

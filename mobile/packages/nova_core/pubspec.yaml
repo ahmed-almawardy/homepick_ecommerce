@@ -1,5 +1,5 @@
 name: nova_core
-description: Shared NOVA HOME mobile API, design system and commerce components.
+description: Shared Homepick mobile API, design system and commerce components.
 version: 1.0.0+1
 publish_to: none
 environment:

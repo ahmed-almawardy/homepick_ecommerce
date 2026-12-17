@@ -35,7 +35,7 @@ async function mockAdminApi(page: Page) {
   }))
 }
 
-test.describe('NOVA HOME administrator dashboard', () => {
+test.describe('Homepick administrator dashboard', () => {
   test('shows commerce KPIs and all requested analytics charts', async ({ page }) => {
     await mockAdminApi(page)
     await page.goto('/admin')

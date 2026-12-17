@@ -163,7 +163,7 @@ function date(value: string) {
         ><span v-else>{{ t('reviews.none') }}</span>
       </div>
       <p v-if="demo">{{ t('reviews.demo') }}</p>
-      <p v-else-if="checking" role="status">{{ t('compare.loading') }}</p>
+      <HomepickLoader v-else-if="checking" size="inline" :label="t('compare.loading')" />
       <p v-else-if="checkFailed">
         {{ t('reviews.checkError') }}
         <button class="review-link" @click="check">{{ t('reviews.retry') }}</button>
@@ -233,7 +233,7 @@ function date(value: string) {
           {{ variant.title }} ({{ variant.rating_count || 0 }})
         </button>
       </div>
-      <p v-if="status === 'pending'" role="status">{{ t('compare.loading') }}</p>
+      <HomepickLoader v-if="status === 'pending'" :label="t('compare.loading')" />
       <p v-else-if="status === 'error'">
         {{ t('reviews.error') }}
         <button class="review-link" @click="refresh()">{{ t('reviews.retry') }}</button>

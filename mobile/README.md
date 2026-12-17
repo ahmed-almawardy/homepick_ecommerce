@@ -1,10 +1,10 @@
-# NOVA HOME Flutter applications
+# Homepick Flutter applications
 
 This workspace contains **two independent Flutter applications**, each targeting Android and iOS. Together they deliver four native targets: customer Android, customer iOS, admin Android and admin iOS:
 
 - `apps/customer_app` — customer storefront, catalog, account, cart, checkout, payment hand-off and order history.
 - `apps/admin_app` — administrator dashboard, charts, products, offers, orders, customers and payments.
-- `packages/nova_core` — shared NOVA HOME theme, Arabic/English direction and strings, API client, secure token storage, OAuth deep-link exchange, models and chart export.
+- `packages/nova_core` — shared Homepick theme, Arabic/English direction and strings, API client, secure token storage, OAuth deep-link exchange, models and chart export.
 
 The customer/admin apps intentionally have separate secure token namespaces and separate deep-link schemes (`novahome://auth` and `novahomeadmin://auth`). The API checks admin roles on protected endpoints; the admin UI role check is only an additional usability layer.
 
@@ -13,7 +13,7 @@ The customer/admin apps intentionally have separate secure token namespaces and 
 - Flutter stable 3.50.0 or newer (Dart 3.14.0 or newer; the package SDK constraints remain compatible with Dart 3.5+)
 - Android Studio / Android SDK for Android builds
 - Xcode on macOS for iOS builds and signing
-- A running NOVA HOME FastAPI + PostgreSQL + Redis stack. Rebuild the API after extracting this release so it includes the mobile session routes:
+- A running Homepick FastAPI + PostgreSQL + Redis stack. Rebuild the API after extracting this release so it includes the mobile session routes:
 
 ```bash
 docker compose -f docker-compose.dev.yml up -d --build api
@@ -69,7 +69,7 @@ cd mobile/apps/admin_app
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000
 ```
 
-Sign in with an existing NOVA HOME administrator account. A customer role is rejected by both the backend's `require_admin` dependency and the mobile session controller. To promote an authorized user from the API container:
+Sign in with an existing Homepick administrator account. A customer role is rejected by both the backend's `require_admin` dependency and the mobile session controller. To promote an authorized user from the API container:
 
 ```bash
 docker compose -f docker-compose.dev.yml exec api \

@@ -1,4 +1,4 @@
-"""Initial NOVA HOME commerce schema.
+"""Initial Homepick commerce schema.
 
 Revision ID: 0001_initial
 Revises:
