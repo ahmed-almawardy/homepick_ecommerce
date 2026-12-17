@@ -177,3 +177,42 @@ class PaymentTransaction(Base):
     last_event_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class MainFeature(Base):
+    """Store features the admin can show or hide (e.g. the AI assistant)."""
+
+    __tablename__ = "main_features"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    feature_name: Mapped[str] = mapped_column(String(80), unique=True, index=True)
+    show: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class OrderAdjustment(Base):
+    """A change to an existing order.
+
+    kind="supplement": products added to an already-paid order. The customer pays only the
+      difference through its own Kashier reference ("<order_number>-A<n>"); the lines are
+      appended to the order when that payment is confirmed by the webhook.
+    kind="revision": products added directly to an unpaid order. Records the previous total so
+      a payment made through an older payment link can still be matched (and sent to review).
+    """
+
+    __tablename__ = "order_adjustments"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    order_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("orders.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    reference: Mapped[str] = mapped_column(String(60), unique=True, index=True)
+    status: Mapped[str] = mapped_column(String(32), default="pending", index=True)
+    amount: Mapped[Decimal] = mapped_column(Numeric(12, 2))
+    previous_total: Mapped[Decimal | None] = mapped_column(Numeric(12, 2), nullable=True)
+    currency: Mapped[str] = mapped_column(String(3), default="EGP")
+    lines: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
+    provider_transaction_id: Mapped[str | None] = mapped_column(String(180), nullable=True)
+    created_by: Mapped[str] = mapped_column(String(24), default="assistant", server_default="assistant")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

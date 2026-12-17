@@ -32,7 +32,10 @@ def verify_webhook_signature(data: dict, supplied_signature: str, payment_api_ke
     return hmac.compare_digest(expected.lower(), supplied_signature.lower())
 
 
-async def create_payment_session(*, order_number: str, amount: Decimal, customer_email: str, customer_id: str) -> str:
+async def create_payment_session(*, order_number: str, amount: Decimal, customer_email: str, customer_id: str,
+                                 redirect_query: str | None = None) -> str:
+    """Open a Kashier payment page. `order_number` is the reference the webhook reports back:
+    an order number, or an order adjustment reference such as "NH-XXXX-A1"."""
     settings = get_settings()
     if not all([settings.kashier_api_key, settings.kashier_secret_key.get_secret_value(), settings.kashier_merchant_id]):
         raise KashierError("Kashier credentials are not configured")
@@ -45,7 +48,7 @@ async def create_payment_session(*, order_number: str, amount: Decimal, customer
         "currency": "EGP",
         "order": order_number,
         "merchantId": settings.kashier_merchant_id,
-        "merchantRedirect": f"{settings.frontend_url.rstrip('/')}/checkout/complete?order={order_number}",
+        "merchantRedirect": f"{settings.frontend_url.rstrip('/')}/checkout/complete?{redirect_query or f'order={order_number}'}",
         "display": "en",
         "type": "one-time",
         "allowedMethods": "card,wallet",

@@ -26,7 +26,7 @@ Internet ──▶ host Nginx :80/:443 ──▶ 127.0.0.1:3000 frontend contain
 - The Nginx site is kept in the project as `nginx-config/ecommerce`. `scripts/nginx-update.sh` installs it as `/etc/nginx/sites-available/ecommerce`.
 - Certbot runs in a one-off Docker container. The host's `/etc/letsencrypt` and `/var/www/certbot` are bind-mounted into it, so certificates are written straight to the host.
 
-Staging and production can share one server: each has its own Compose project, volumes, ports, Nginx site and certificate. Give each its own hostname: by default `portal.homepickeg.com` for production and `portal.homepickeg.com` for staging.
+Staging and production can share one server: each has its own Compose project, volumes, ports, Nginx site and certificate. Give each its own hostname: by default `portal.homepickeg.com` for production and `staging.portal.homepickeg.com` for staging.
 
 ---
 
@@ -87,7 +87,7 @@ The site configuration is kept in the project so it is versioned with the code:
 
 | Setting | Production (`.env`) | Staging (`.env.staging`) |
 |---|---|---|
-| `server_name` ← `NGINX_SERVER_NAME` | default `portal.homepickeg.com` | default `portal.homepickeg.com` |
+| `server_name` ← `NGINX_SERVER_NAME` | default `portal.homepickeg.com` | default `staging.portal.homepickeg.com` |
 | API upstream ← `API_HOST_PORT` | default `8000` | default `8200` |
 | Storefront upstream ← `FRONTEND_HOST_PORT` | default `3000` | default `3200` |
 
@@ -133,6 +133,7 @@ Run it again whenever you change `NGINX_SERVER_NAME` or the `*_HOST_PORT` values
    cp .env.production.example .env && chmod 600 .env
    ```
    `NGINX_SERVER_NAME` is already set to `portal.homepickeg.com`; change it if you serve another hostname.
+   To offer the AI shopping assistant, also set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, then switch it on in *Admin → Features* (see [AI_ASSISTANT.md](AI_ASSISTANT.md)).
    Also set at least `SECRET_KEY` (64+ random characters, e.g. `openssl rand -hex 48`), `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `CORS_ORIGINS`, `FRONTEND_URL` and `API_PUBLIC_URL` (all `https://portal.homepickeg.com`, or your hostname), plus the Kashier, WhatsApp and OAuth credentials you use.
 2. **Start the containers:**
    ```bash
@@ -169,7 +170,7 @@ It has its own database, Redis, media and receipts volumes, so test orders and a
    ```bash
    cp .env.staging.example .env.staging && chmod 600 .env.staging
    ```
-   Use **different** secrets and passwords from production. The hostname is `NGINX_SERVER_NAME` (default `portal.homepickeg.com`); use the same one in the URLs, keep `KASHIER_ENV=test`, and adjust `API_WORKERS` (default 2). The default loopback ports are 8200 / 3200.
+   Use **different** secrets and passwords from production. The hostname is `NGINX_SERVER_NAME` (default `staging.portal.homepickeg.com`); use the same one in the URLs, keep `KASHIER_ENV=test`, and adjust `API_WORKERS` (default 2). The default loopback ports are 8200 / 3200.
    `APP_ENV` stays `production`: the backend only accepts `development`, `test` or `production`, and this keeps production's safety checks (secure cookies, no debug).
 2. **Start:**
    ```bash

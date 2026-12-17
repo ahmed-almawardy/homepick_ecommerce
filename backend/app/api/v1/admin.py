@@ -7,7 +7,8 @@ from uuid import uuid4
 from typing import Any, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
+from pydantic import BaseModel
 from sqlalchemy import and_, desc, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -563,3 +564,63 @@ async def admin_payments(
          "created_at": (payment.created_at if payment else order.created_at).isoformat() if (payment and payment.created_at) or order.created_at else None}
         for order, name, email, payment in rows
     ], "total": int(total), "page": page, "page_size": page_size}
+
+
+# ---------------------------------------------------------------------------------- features
+class FeatureUpdate(BaseModel):
+    show: bool
+
+
+@router.get("/features")
+async def list_features(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    _: User = Depends(require_admin),
+):
+    from app.models import MainFeature
+    from app.services.assistant.budget import neurons_used_today
+    from app.services.features import AI_ASSISTANT, KNOWN_FEATURES
+
+    rows = {row.feature_name: row for row in (await db.scalars(select(MainFeature))).all()}
+    names = sorted(set(KNOWN_FEATURES) | set(rows))
+    settings = get_settings()
+    return {
+        "items": [
+            {
+                "feature_name": name,
+                "description": KNOWN_FEATURES.get(name, ""),
+                "show": bool(rows[name].show) if name in rows else False,
+                "updated_at": rows[name].updated_at.isoformat() if name in rows and rows[name].updated_at else None,
+            }
+            for name in names
+        ],
+        "assistant": {
+            "feature_name": AI_ASSISTANT,
+            "configured": settings.assistant_configured,
+            "chat_model": settings.assistant_chat_model,
+            "neurons_used_today": round(await neurons_used_today(request.app.state.redis), 1),
+            "daily_budget": settings.assistant_daily_neuron_budget,
+        },
+    }
+
+
+@router.patch("/features/{feature_name}")
+async def update_feature(
+    feature_name: str,
+    payload: FeatureUpdate,
+    db: AsyncSession = Depends(get_db),
+    _: User = Depends(require_admin),
+):
+    from app.models import MainFeature
+    from app.services.features import KNOWN_FEATURES
+
+    row = await db.scalar(select(MainFeature).where(MainFeature.feature_name == feature_name).with_for_update())
+    if row is None:
+        if feature_name not in KNOWN_FEATURES:
+            raise HTTPException(status_code=404, detail="Unknown feature")
+        row = MainFeature(feature_name=feature_name, show=payload.show)
+        db.add(row)
+    else:
+        row.show = payload.show
+    await db.commit()
+    return {"feature_name": feature_name, "show": payload.show}

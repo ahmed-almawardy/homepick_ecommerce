@@ -82,6 +82,7 @@ async def test_order_api_persists_order_and_items_using_postgres_price(postgres_
         return "https://payments.example.test/session"
 
     monkeypatch.setattr("app.api.v1.orders.create_payment_session", fake_payment_session)
+    monkeypatch.setattr("app.services.orders.create_payment_session", fake_payment_session)
     app.dependency_overrides[get_db] = override_db
     app.dependency_overrides[get_current_user] = override_user
     try:

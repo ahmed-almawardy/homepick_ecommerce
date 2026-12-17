@@ -10,7 +10,7 @@
 #   {{PROD_SERVER_NAME}}         .env          NGINX_SERVER_NAME    portal.homepickeg.com
 #   {{PROD_API_PORT}}            .env          API_HOST_PORT        8000
 #   {{PROD_FRONTEND_PORT}}       .env          FRONTEND_HOST_PORT   3000
-#   {{STAGING_SERVER_NAME}}      .env.staging  NGINX_SERVER_NAME    portal.homepickeg.com
+#   {{STAGING_SERVER_NAME}}      .env.staging  NGINX_SERVER_NAME    staging.portal.homepickeg.com
 #   {{STAGING_API_PORT}}         .env.staging  API_HOST_PORT        8200
 #   {{STAGING_FRONTEND_PORT}}    .env.staging  FRONTEND_HOST_PORT   3200
 #   {{ALL_SERVER_NAMES}}         production names, plus staging names when .env.staging exists

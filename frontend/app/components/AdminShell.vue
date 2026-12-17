@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ active: 'dashboard' | 'products' | 'offers' | 'customers' | 'orders' | 'payments' }>()
+const props = defineProps<{ active: 'dashboard' | 'products' | 'offers' | 'customers' | 'orders' | 'payments' | 'features' }>()
 const auth = useAuth()
 const ready = ref(false)
 const checking = ref(true)
@@ -11,6 +11,7 @@ const navigation = [
   { key: 'orders', label: 'Orders', to: '/admin/orders', icon: 'orders' },
   { key: 'customers', label: 'Customers', to: '/admin/customers', icon: 'customers' },
   { key: 'payments', label: 'Payments', to: '/admin/payments', icon: 'payments' },
+  { key: 'features', label: 'Features', to: '/admin/features', icon: 'features' },
 ]
 
 onMounted(async () => {

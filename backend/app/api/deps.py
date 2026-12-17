@@ -38,3 +38,15 @@ async def get_current_user(
     if not user or not user.is_active:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Account is unavailable")
     return user
+
+
+async def get_optional_user(
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+    redis: Any = Depends(get_redis),
+) -> User | None:
+    """The signed-in user, or None for visitors (used where signing in is optional)."""
+    try:
+        return await get_current_user(request, db, redis)
+    except HTTPException:
+        return None

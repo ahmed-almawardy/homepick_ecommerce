@@ -69,6 +69,7 @@ async def test_checkout_uses_database_price_and_merges_duplicate_cart_lines(monk
         return "https://payments.example.test/session"
 
     monkeypatch.setattr("app.api.v1.orders.create_payment_session", fake_payment_session)
+    monkeypatch.setattr("app.services.orders.create_payment_session", fake_payment_session)
     app.dependency_overrides[get_db] = override_db
     app.dependency_overrides[get_current_user] = override_user
     try:

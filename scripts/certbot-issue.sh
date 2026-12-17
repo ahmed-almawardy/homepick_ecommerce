@@ -5,7 +5,7 @@
 #   sudo scripts/certbot-issue.sh [--stack prod|staging] [-e ops@example.com] [--staging] [--force]
 #
 # Domains come from NGINX_SERVER_NAME in the stack's env file (.env, default
-# portal.homepickeg.com; .env.staging, default portal.homepickeg.com), via
+# portal.homepickeg.com; .env.staging, default staging.portal.homepickeg.com), via
 # the "# @https <stack>" block of nginx-config/ecommerce, which also names the certificate.
 # Certbot runs in Docker (the "certbot" service of the stack's Compose file) and writes
 # to the host's /etc/letsencrypt; the challenge files go to the host's /var/www/certbot,
@@ -32,7 +32,7 @@ Usage: sudo scripts/certbot-issue.sh [--stack prod|staging] [options]
   -h, --help            Show this help
 
 Domains: NGINX_SERVER_NAME in .env (prod, default portal.homepickeg.com) or
-.env.staging (staging, default portal.homepickeg.com); several hostnames may be
+.env.staging (staging, default staging.portal.homepickeg.com); several hostnames may be
 separated by spaces. Change it, then run this script again.
 EOF
 }

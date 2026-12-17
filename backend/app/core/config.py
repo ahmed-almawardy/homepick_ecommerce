@@ -46,6 +46,26 @@ class Settings(BaseSettings):
     apple_client_id: str = ""
     apple_client_secret: SecretStr = SecretStr("")
 
+    # AI assistant (Cloudflare Workers AI). Shown only when the "ai_assistant" feature is on
+    # in the admin panel AND an account ID and API token are set.
+    cloudflare_account_id: str = ""
+    cloudflare_api_token: SecretStr = SecretStr("")
+    # Change only to route through Cloudflare AI Gateway (or for local testing).
+    cloudflare_api_base: str = "https://api.cloudflare.com/client/v4/accounts"
+    assistant_chat_model: str = "@cf/google/gemma-4-26b-a4b-it"
+    assistant_stt_model: str = "@cf/openai/whisper-large-v3-turbo"
+    # Workers AI gives 10,000 free neurons per day (reset 00:00 UTC). The assistant stops for
+    # the day at this budget so it never goes past the free allowance.
+    assistant_daily_neuron_budget: float = 9000
+    assistant_neurons_per_m_input: float = 9091     # gemma-4-26b-a4b-it
+    assistant_neurons_per_m_output: float = 27273
+    assistant_stt_neurons_per_minute: float = 46.63  # whisper-large-v3-turbo
+    assistant_messages_per_10_minutes: int = 30      # per signed-in user or per visitor IP
+
+    @property
+    def assistant_configured(self) -> bool:
+        return bool(self.cloudflare_account_id and self.cloudflare_api_token.get_secret_value())
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

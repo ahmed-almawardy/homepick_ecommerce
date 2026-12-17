@@ -5,7 +5,7 @@
 #   .env          (production)  NGINX_SERVER_NAME  default: portal.homepickeg.com
 #                               API_HOST_PORT      default: 8000
 #                               FRONTEND_HOST_PORT default: 3000
-#   .env.staging  (staging)     NGINX_SERVER_NAME  default: portal.homepickeg.com
+#   .env.staging  (staging)     NGINX_SERVER_NAME  default: staging.portal.homepickeg.com
 #                               API_HOST_PORT      default: 8200
 #                               FRONTEND_HOST_PORT default: 3200
 #
@@ -13,7 +13,7 @@
 # several hostnames separated by spaces (e.g. "portal.homepickeg.com www.portal.homepickeg.com").
 
 DEFAULT_PROD_SERVER_NAME=portal.homepickeg.com
-DEFAULT_STAGING_SERVER_NAME=portal.homepickeg.com
+DEFAULT_STAGING_SERVER_NAME=staging.portal.homepickeg.com
 
 env_get() {  # env_get FILE KEY DEFAULT — last KEY=value in FILE, quotes and CR stripped
   local v=""

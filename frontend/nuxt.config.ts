@@ -13,6 +13,7 @@ export default defineNuxtConfig({
     '~/assets/css/studio.css',
     '~/assets/css/atelier.css',
     '~/assets/css/brand.css',
+    '~/assets/css/assistant.css',
   ],
   runtimeConfig: {
     apiInternalBase: process.env.NUXT_API_INTERNAL_BASE || 'http://localhost:8000',

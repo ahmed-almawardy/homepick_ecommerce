@@ -12,6 +12,9 @@ onBeforeUnmount(() => {
 })
 const isAdminRoute = computed(() => route.path === '/admin' || route.path.startsWith('/admin/'))
 const { locale, isRtl } = useLocale()
+// Optional features switched on in Admin → Features (e.g. the AI assistant).
+const { data: features } = await useFeatures()
+const showAssistant = computed(() => !isAdminRoute.value && Boolean(features.value?.ai_assistant))
 useHead(() => ({
   htmlAttrs: {
     lang: isAdminRoute.value ? 'en' : locale.value,
@@ -26,6 +29,7 @@ useHead(() => ({
     <StoreHeader />
     <main><NuxtPage /></main>
     <StoreFooter />
+    <LazyAssistantWidget v-if="showAssistant" />
   </div>
   <PageLoadingOverlay />
 </template>

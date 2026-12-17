@@ -2,6 +2,9 @@
 const props = withDefaults(defineProps<{ name: string; size?: number }>(), { size: 20 })
 
 const iconPaths: Record<string, string[]> = {
+  features: [
+    'M7 7h10a5 5 0 0 1 0 10H7A5 5 0 0 1 7 7Z', 'M16 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0',
+  ],
   dashboard: [
     'M3 3h7v7H3z', 'M14 3h7v4h-7z', 'M14 10h7v11h-7z', 'M3 13h7v8H3z',
   ],

@@ -10,7 +10,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.db.base import Base
-from app.models import AuthIdentity, Offer, Order, OrderItem, PaymentTransaction, Product, ProductEvent, User  # noqa: F401
+from app.models import AuthIdentity, MainFeature, Offer, Order, OrderAdjustment, OrderItem, PaymentTransaction, Product, ProductEvent, User  # noqa: F401
 
 
 @pytest_asyncio.fixture
@@ -32,7 +32,7 @@ async def postgres_sessions() -> AsyncIterator[async_sessionmaker[AsyncSession]]
         await connection.run_sync(Base.metadata.create_all)
         await connection.execute(
             text(
-                "TRUNCATE TABLE payment_transactions, product_events, offers, order_items, orders, products, auth_identities, users "
+                "TRUNCATE TABLE order_adjustments, main_features, payment_transactions, product_events, offers, order_items, orders, products, auth_identities, users "
                 "RESTART IDENTITY CASCADE"
             )
         )
@@ -42,7 +42,7 @@ async def postgres_sessions() -> AsyncIterator[async_sessionmaker[AsyncSession]]
         async with engine.begin() as connection:
             await connection.execute(
                 text(
-                    "TRUNCATE TABLE payment_transactions, product_events, offers, order_items, orders, products, auth_identities, users "
+                    "TRUNCATE TABLE order_adjustments, main_features, payment_transactions, product_events, offers, order_items, orders, products, auth_identities, users "
                     "RESTART IDENTITY CASCADE"
                 )
             )

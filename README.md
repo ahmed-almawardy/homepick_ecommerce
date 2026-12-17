@@ -4,6 +4,8 @@
 
 Formerly NOVA HOME. Logo, colours and what the rename changed: [docs/BRAND.md](docs/BRAND.md).
 
+AI shopping assistant (chat, voice notes, photos and voice calls, on Cloudflare Workers AI's free allowance), switched on in Admin → Features: [docs/AI_ASSISTANT.md](docs/AI_ASSISTANT.md).
+
 A bilingual home appliance store built with Nuxt 4, Bun, Three.js and FastAPI. This release adds two product recommendation rows and a browsing history page. The original Flutter projects are included unchanged.
 
 ## Product recommendations
